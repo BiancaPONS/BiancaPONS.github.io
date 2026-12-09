@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bianca Pons — Cybersécurité & Réseaux</title>
-<meta name="description" content="Portfolio de Bianca Pons, étudiante B2 Cybersécurité & Réseaux à Bordeaux Ynov Campus. Red team, audits de sécurité, recherche d'un stage purple team été 2027 puis d'une alternance.">
+<meta name="description" content="Portfolio de Bianca Pons, étudiante B2 Cybersécurité & Réseaux à Bordeaux Ynov Campus. Audits de sécurité pour petites entreprises. Recherche d'un stage en cybersécurité (été 2027) puis d'une alternance.">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,7 @@ section{position:relative;padding:clamp(6rem,14vh,10rem) 0}
 .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:14px;transition:transform .7s var(--ease);box-shadow:-14px 14px 0 var(--pink)}
 .photo:hover img{transform:rotate(-2deg)}
 .photo figcaption{margin-top:.8rem;color:var(--mute);display:flex;justify-content:space-between}
-.scrub{font-family:var(--serif);font-size:clamp(1.8rem,3.3vw,2.9rem);line-height:1.15}
+.scrub{font-family:var(--sans);font-weight:500;font-size:clamp(1.35rem,2.3vw,1.95rem);line-height:1.4;letter-spacing:-.015em}
 .scrub .w{opacity:.14;transition:opacity .35s}
 .scrub .w.on{opacity:1}
 .about-sub{color:var(--mute);margin-top:2rem;max-width:58ch}
@@ -202,6 +202,22 @@ section{position:relative;padding:clamp(6rem,14vh,10rem) 0}
 .offer{position:relative;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--lilac);border-radius:18px;padding:1.8rem;transition:transform .4s var(--ease),border-color .4s}
 .offer:last-child{border-top-color:var(--sky)}
 .offer h3 em{color:var(--lilac)}
+/* experience */
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem}
+.xp{--c:var(--pink);position:relative;background:var(--bg2);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:18px;padding:clamp(1.6rem,3vw,2.4rem);display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .4s}
+.xp:nth-child(2){--c:var(--sky)}
+.xp:hover{transform:translateY(-6px);border-color:var(--c)}
+.xp-top{display:flex;justify-content:space-between;gap:1rem;color:var(--c)}
+.xp h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.02;margin:1rem 0 .4rem}
+.xp .who{font-family:var(--mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:1.1rem}
+.xp p{color:var(--mute)}
+.xp ul{list-style:none;margin-top:1.1rem;color:var(--ink);opacity:.85}
+.xp li{padding:.45rem 0;border-top:1px solid var(--line)}
+.xp li::before{content:'→ ';color:var(--c)}
+.live{display:inline-flex;align-items:center;gap:.45rem}
+.live::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse2 2s infinite}
+@keyframes pulse2{50%{opacity:.3}}
+@media(max-width:800px){.xp-grid{grid-template-columns:1fr}}
 .offer:hover{transform:translateY(-6px) rotate(-.6deg)}
 .offer .mono{color:var(--lilac)}
 .offer:last-child .mono{color:var(--sky)}
@@ -245,6 +261,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
   <a href="#top" class="logo">bianca<b>@</b>pons:~$</a>
   <ul class="nav-links mono">
     <li><a href="#about" data-en="Profile">Profil</a></li>
+    <li><a href="#xp" data-en="Experience">Expérience</a></li>
     <li><a href="#work" data-en="Work">Projets</a></li>
     <li><a href="#ctf">CTF</a></li>
     <li><a href="#certs" data-en="Certs">Certifs</a></li>
@@ -258,7 +275,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
 <header class="hero" id="top">
   <canvas id="grid" aria-hidden="true"></canvas>
   <div class="wrap hero-inner">
-    <p class="kicker mono"><span class="dot"></span><span data-en="Purple team internship, summer 2027 — then work-study">Stage purple team été 2027, puis alternance</span></p>
+    <p class="kicker mono"><span class="dot"></span><span data-en="Looking for a cybersecurity internship — summer 2027">Recherche de stage en cybersécurité — été 2027</span></p>
     <h1 class="hero-name"><span class="line"><span>Bianca</span></span><span class="line"><span><em>Pons</em><span class="acid">.</span></span></span></h1>
     <div class="term" aria-label="Terminal">
       <div class="term-bar"><span></span><span></span><span></span><b>~/bianca</b></div>
@@ -278,11 +295,11 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
         <figcaption class="mono"><span>Bordeaux</span><span>Ynov Campus</span></figcaption>
       </figure>
       <div>
-        <p class="scrub" data-en="Hi! I'm a second-year cybersecurity student at Ynov Bordeaux. I do red team work and I'm currently running security audits for small businesses. Attack to defend better: that's what draws me to purple team.">Salut ! Je suis en 2e année de cybersécurité à Ynov Bordeaux. Je fais du red team et je réalise en ce moment des audits de sécurité pour des petites entreprises. Attaquer pour mieux défendre : c'est ce qui m'attire dans le purple team.</p>
+        <p class="scrub" data-en="Second-year cybersecurity student at Ynov Bordeaux. I carry out security audits for small businesses and train through CTFs — 10th out of 220 teams at the 2026 Ynov national CTF.">Étudiante en 2e année de cybersécurité à Ynov Bordeaux, je réalise des audits de sécurité pour des petites entreprises et je m'entraîne en CTF — 10e sur 220 équipes au CTF national Ynov 2026.</p>
 
         <dl class="facts reveal">
           <div><dt data-en="Education">Formation</dt><dd data-en="B2 Cybersecurity &amp; Networks">B2 Cybersécurité &amp; Réseaux</dd></div>
-          <div><dt data-en="Looking for">Recherche</dt><dd data-en="Purple team internship Jun–Aug 2027, then work-study">Stage purple team juin–août 2027, puis alternance</dd></div>
+          <div><dt data-en="Looking for">Recherche</dt><dd data-en="Internship Jun–Aug 2027, then work-study">Stage juin–août 2027, puis alternance</dd></div>
           <div><dt data-en="Languages">Langues</dt><dd data-en="French (native) · English (B2)">Français (natif) · Anglais (B2)</dd></div>
           <div><dt data-en="Mobility">Mobilité</dt><dd data-en="Driver's licence, own car">Permis B, véhiculée</dd></div>
         </dl>
@@ -291,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
           <div>
             <h3 data-en="Technical">Technique</h3>
             <div class="chips">
-              <span class="chip">Red Team</span><span class="chip">Pentest</span><span class="chip" data-en="Security audits">Audit de sécurité</span><span class="chip">Wireshark</span><span class="chip">Active Directory</span>
+              <span class="chip">Pentest</span><span class="chip" data-en="Security audits">Audit de sécurité</span><span class="chip">Wireshark</span><span class="chip">Active Directory</span>
               <span class="chip" data-en="Corporate networks">Réseaux d'entreprise</span><span class="chip">Reverse Proxy</span>
               <span class="chip">Linux</span><span class="chip">Wazuh</span><span class="chip">AWS</span>
               <span class="chip">Golang</span><span class="chip">HTML / CSS / JS</span>
@@ -311,10 +328,44 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
   </div>
 </section>
 
+<!-- EXPERIENCE -->
+<section id="xp">
+  <div class="wrap">
+    <div class="sec-label mono">02 — <span data-en="Field experience">Expérience terrain</span></div>
+    <h2 class="title reveal" data-en="On the &lt;em&gt;ground&lt;/em&gt;.">Sur le <em>terrain</em>.</h2>
+    <div class="xp-grid">
+      <article class="xp reveal">
+        <div class="xp-top mono"><span data-en="Services">Services</span><span class="live" data-en="Ongoing">En cours</span></div>
+        <h3 data-en="Security audits for small businesses">Audits de sécurité pour petites entreprises</h3>
+        <div class="who" data-en="Micro-businesses · small companies">TPE · petites entreprises</div>
+        <p data-en="I help small businesses that have no IT team assess their security and know where to start.">J'accompagne des petites structures sans équipe informatique pour faire le point sur leur sécurité et savoir par où commencer.</p>
+        <ul>
+          <li data-en="Review of network, workstations and accounts">État des lieux réseau, postes et comptes</li>
+          <li data-en="Identification of weak points">Identification des points faibles</li>
+          <li data-en="Clear report with prioritised recommendations">Rapport clair avec recommandations priorisées</li>
+        </ul>
+        <div class="tags"><span class="tag">Audit</span><span class="tag">Pentest</span><span class="tag" data-en="Report">Rapport</span></div>
+      </article>
+      <article class="xp reveal">
+        <div class="xp-top mono"><span data-en="Internship · 1st year">Stage · B1</span><span data-en="Own initiative">Initiative perso</span></div>
+        <h3 data-en="Corporate networks &amp; infrastructure">Réseaux d'entreprise &amp; infrastructure</h3>
+        <div class="who">DEKRA</div>
+        <p data-en="A non-mandatory internship I sought out myself to learn on the ground in a real company.">Un stage non obligatoire, que j'ai cherché moi-même pour apprendre sur le terrain en entreprise.</p>
+        <ul>
+          <li data-en="Corporate network architecture">Architecture des réseaux d'entreprise</li>
+          <li data-en="Active Directory administration">Administration Active Directory</li>
+          <li data-en="Reverse proxy operation and configuration">Fonctionnement et paramétrage de reverse proxies</li>
+        </ul>
+        <div class="tags"><span class="tag">Active Directory</span><span class="tag">Reverse Proxy</span><span class="tag" data-en="Networks">Réseaux</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <div class="marquee" aria-hidden="true">
   <div class="marquee-track">
-    <span>Wireshark</span><i>/</i><span>Active Directory</span><i>/</i><span><em>Red Team</em></span><i>/</i><span>Wazuh</span><i>/</i><span>Autopsy</span><i>/</i><span>Hack The Box</span><i>/</i><span><em>Purple Team</em></span><i>/</i><span>Linux</span><i>/</i><span>AWS IAM</span><i>/</i>
-    <span>Wireshark</span><i>/</i><span>Active Directory</span><i>/</i><span><em>Red Team</em></span><i>/</i><span>Wazuh</span><i>/</i><span>Autopsy</span><i>/</i><span>Hack The Box</span><i>/</i><span><em>Purple Team</em></span><i>/</i><span>Linux</span><i>/</i><span>AWS IAM</span><i>/</i>
+    <span>Wireshark</span><i>/</i><span>Active Directory</span><i>/</i><span><em>Audit</em></span><i>/</i><span>Wazuh</span><i>/</i><span>Autopsy</span><i>/</i><span>Hack The Box</span><i>/</i><span><em>Pentest</em></span><i>/</i><span>Linux</span><i>/</i><span>AWS IAM</span><i>/</i>
+    <span>Wireshark</span><i>/</i><span>Active Directory</span><i>/</i><span><em>Audit</em></span><i>/</i><span>Wazuh</span><i>/</i><span>Autopsy</span><i>/</i><span>Hack The Box</span><i>/</i><span><em>Pentest</em></span><i>/</i><span>Linux</span><i>/</i><span>AWS IAM</span><i>/</i>
   </div>
 </div>
 
@@ -323,7 +374,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
   <div class="hs-sticky">
     <div class="wrap hs-head">
       <div>
-        <div class="sec-label mono">02 — <span data-en="Projects &amp; labs">Projets &amp; labs</span></div>
+        <div class="sec-label mono">03 — <span data-en="Projects &amp; labs">Projets &amp; labs</span></div>
         <h2 class="title" data-en="What I've &lt;em&gt;built&lt;/em&gt;.">Ce que j'ai <em>construit</em>.</h2>
       </div>
       <p class="hs-count mono"><b id="hs-idx">01</b> / 06</p>
@@ -402,7 +453,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
 <!-- CTF -->
 <section id="ctf">
   <div class="wrap">
-    <div class="sec-label mono">03 — Capture The Flag</div>
+    <div class="sec-label mono">04 — Capture The Flag</div>
     <h2 class="title reveal" data-en="Learning by &lt;em&gt;breaking&lt;/em&gt; things.">Apprendre en <em>cassant</em> des choses.</h2>
 
     <div class="stats reveal">
@@ -457,7 +508,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
 <!-- CERTS -->
 <section id="certs">
   <div class="wrap">
-    <div class="sec-label mono">04 — Certifications</div>
+    <div class="sec-label mono">05 — Certifications</div>
     <h2 class="title reveal" data-en="Next &lt;em&gt;milestones&lt;/em&gt;.">Prochaines <em>étapes</em>.</h2>
     <div style="margin-top:3rem">
       <div class="cert reveal">
@@ -481,7 +532,7 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
 <!-- PATH -->
 <section id="path">
   <div class="wrap">
-    <div class="sec-label mono">05 — <span data-en="Background">Parcours</span></div>
+    <div class="sec-label mono">06 — <span data-en="Background">Parcours</span></div>
     <h2 class="title reveal" data-en="How I &lt;em&gt;got here&lt;/em&gt;.">Comment j'en suis <em>arrivée là</em>.</h2>
 
     <div class="tl">
@@ -562,20 +613,20 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
 <!-- CONTACT -->
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="sec-label mono">06 — Contact</div>
+    <div class="sec-label mono">07 — Contact</div>
     <h2 class="title reveal" data-en="An internship in 2027? &lt;em&gt;Let's talk.&lt;/em&gt;">Un stage en 2027 ? <em>Parlons-en.</em></h2>
 
     <div class="offers reveal">
       <div class="offer">
         <span class="mono" data-en="① Summer 2027">① Été 2027</span>
-        <h3 data-en="&lt;em&gt;Purple team&lt;/em&gt; internship">Stage <em>purple team</em></h3>
-        <p data-en="&lt;b&gt;1 to 3 months&lt;/b&gt;, between &lt;b&gt;June and late August 2027&lt;/b&gt;. Attack to test, detect to defend: red team, audits and blue team.">De <b>1 à 3 mois</b>, entre <b>juin et fin août 2027</b>. Attaquer pour tester, détecter pour défendre : red team, audit et blue team.</p>
+        <h3 data-en="Internship">Stage</h3>
+        <p data-en="&lt;b&gt;1 to 3 months&lt;/b&gt; in cybersecurity, between &lt;b&gt;June and late August 2027&lt;/b&gt;.">De <b>1 à 3 mois</b> en cybersécurité, entre <b>juin et fin août 2027</b>.</p>
       </div>
       <span class="then" aria-hidden="true">→</span>
       <div class="offer">
         <span class="mono" data-en="② From September 2027">② Dès septembre 2027</span>
         <h3 data-en="Work-study">Alternance</h3>
-        <p data-en="For my &lt;b&gt;third year&lt;/b&gt; of Bachelor at Ynov, in the same spirit: offensive and defensive.">Pour ma <b>3e année</b> de Bachelor à Ynov, dans le même esprit : offensif et défensif.</p>
+        <p data-en="For my &lt;b&gt;third year&lt;/b&gt; of Bachelor at Ynov.">Pour ma <b>3e année</b> de Bachelor à Ynov.</p>
       </div>
     </div>
 
@@ -604,8 +655,8 @@ footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;j
 
   /* ---------- terminal ---------- */
   const TERM = {
-    fr: [[1,'whoami'],[0,'bianca pons · étudiante B2 cybersécurité & réseaux'],[1,'cat focus.txt'],[0,'red team · purple team · audits de sécurité'],[1,'ls ~/ctf'],[0,'ctf-national-ynov/  la-sthack-2026/  forensic-osint/']],
-    en: [[1,'whoami'],[0,'bianca pons · 2nd-year cybersecurity & networks student'],[1,'cat focus.txt'],[0,'red team · purple team · security audits'],[1,'ls ~/ctf'],[0,'ctf-national-ynov/  la-sthack-2026/  forensic-osint/']]
+    fr: [[1,'whoami'],[0,'bianca pons · étudiante B2 cybersécurité & réseaux'],[1,'cat focus.txt'],[0,"audits de sécurité · réseaux · CTF"],[1,'ls ~/ctf'],[0,'ctf-national-ynov/  la-sthack-2026/  forensic-osint/']],
+    en: [[1,'whoami'],[0,'bianca pons · 2nd-year cybersecurity & networks student'],[1,'cat focus.txt'],[0,'security audits · networks · CTF'],[1,'ls ~/ctf'],[0,'ctf-national-ynov/  la-sthack-2026/  forensic-osint/']]
   };
   const out = $('#term-out');
   let termTimer;
