@@ -1,1416 +1,742 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bianca PONS | Portfolio Cybersécurité</title>
-    <link rel="icon" type="image/png" href="./favicon.png">
-    <link rel="shortcut icon" href="./favicon.png">
-    <style>
-        :root {
-            --bg-dark: #030712;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --primary-glow: rgba(99, 102, 241, 0.15);
-            --border-alpha: rgba(255, 255, 255, 0.08);
-            --accent-purple: #a5b4fc;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.6;
-            overflow-x: hidden;
-            position: relative;
-            min-height: 100vh;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            top: -10%;
-            left: -10%;
-            width: 120%;
-            height: 800px;
-            background: radial-gradient(circle at 20% 30%, #2e1065 0%, transparent 50%),
-                        radial-gradient(circle at 80% 20%, #0369a1 0%, transparent 50%),
-                        radial-gradient(circle at 60% 70%, #701a75 0%, transparent 45%);
-            filter: blur(90px);
-            z-index: -1;
-            opacity: 0.65;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 100;
-            background: rgba(3, 7, 18, 0.4);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .nav-container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 1rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-weight: 800;
-            font-size: 1.2rem;
-            background: linear-gradient(to right, #ffffff, #a5b4fc);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
-        }
-
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 0.5rem;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 0.3rem;
-            border-radius: 100px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .tab-btn {
-            padding: 0.6rem 1.2rem;
-            background: none;
-            border: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: var(--text-muted);
-            cursor: pointer;
-            border-radius: 100px;
-            transition: all 0.3s ease;
-        }
-
-        .tab-btn:hover {
-            color: var(--text-light);
-        }
-
-        .tab-btn.active {
-            color: var(--text-light);
-            background: rgba(255, 255, 255, 0.1);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-
-        .lang-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-light);
-            padding: 0.5rem 0.9rem;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .lang-btn:hover {
-            background: rgba(255, 255, 255, 0.12);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        main {
-            max-width: 1100px;
-            margin: 8rem auto 6rem auto;
-            padding: 0 1.5rem;
-        }
-
-        .tab-content {
-            display: none;
-            animation: cosmicFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .profile-container {
-            display: grid;
-            grid-template-columns: 320px 1fr;
-            gap: 3.5rem;
-            align-items: start;
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border-alpha);
-            padding: 3rem;
-            border-radius: 24px;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-        }
-
-        @media (max-width: 850px) {
-            .profile-container {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-                padding: 2rem;
-            }
-            .nav-container, .nav-right {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .contact-links {
-                justify-content: center;
-            }
-        }
-
-        .profile-sidebar {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .profile-image-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 1;
-            max-width: 280px;
-            margin: 0 auto;
-        }
-
-        .profile-image {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.05);
-        }
-
-        .profile-image-wrapper::before {
-            content: '';
-            position: absolute;
-            inset: -10px;
-            background: linear-gradient(135deg, #6366f1, #a855f7);
-            border-radius: 24px;
-            z-index: -1;
-            opacity: 0.3;
-            filter: blur(15px);
-        }
-
-        .sidebar-skills-block {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 1.2rem;
-            border-radius: 16px;
-        }
-
-        .sidebar-skill-title {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #a5b4fc;
-            margin-bottom: 0.75rem;
-            font-weight: 700;
-        }
-
-        .profile-info h1 {
-            font-size: 3.5rem;
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #ffffff, #cbd5e1);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .profile-info h2 {
-            font-size: 1.25rem;
-            color: #a5b4fc;
-            font-weight: 500;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-
-        .profile-info p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .extra-info-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            margin-top: 1.5rem;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-
-        .extra-info-item {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 0.5rem 0.9rem;
-            border-radius: 8px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .contact-section {
-            margin-top: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .contact-title {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #a5b4fc;
-            margin-bottom: 1rem;
-            font-weight: 700;
-        }
-
-        .contact-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.2rem;
-            align-items: center;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.2s ease;
-        }
-
-        a.contact-item:hover {
-            color: var(--text-light);
-        }
-
-        .contact-item svg {
-            width: 18px;
-            height: 18px;
-            max-width: 18px;
-            max-height: 18px;
-            fill: currentColor;
-            flex-shrink: 0;
-        }
-
-        .tab-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .tab-header h2 {
-            font-size: 3rem;
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #ffffff, #94a3b8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border-alpha);
-            border-radius: 16px;
-            padding: 2.2rem;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            border-color: rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.04);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        .project-card h3 {
-            font-size: 1.35rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            color: var(--text-light);
-            line-height: 1.3;
-        }
-
-        .project-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.2rem;
-            flex-grow: 1;
-        }
-
-        .project-card ul {
-            margin-bottom: 1.5rem;
-            padding-left: 1.2rem;
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
-        .project-card li {
-            margin-bottom: 0.4rem;
-        }
-
-        .card-header-flex {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            gap: 1rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .card-meta-line {
-            display: flex;
-            gap: 1rem;
-            font-size: 0.82rem;
-            color: #a5b4fc;
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        .badge {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.25rem 0.6rem;
-            border-radius: 100px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            white-space: nowrap;
-        }
-
-        .badge-done {
-            color: #4ade80;
-            background: rgba(22, 163, 74, 0.15);
-            border: 1px solid rgba(22, 163, 74, 0.3);
-        }
-
-        .badge-progress {
-            color: #6366f1;
-            background: rgba(99, 102, 241, 0.15);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-        }
-
-        .badge-future {
-            color: #f59e0b;
-            background: rgba(245, 158, 11, 0.15);
-            border: 1px solid rgba(245, 158, 11, 0.3);
-        }
-
-        .badge-ctf-diff {
-            color: #ec4899;
-            background: rgba(236, 72, 153, 0.15);
-            border: 1px solid rgba(236, 72, 153, 0.3);
-        }
-
-        .ctf-stats-box {
-            background: rgba(99, 102, 241, 0.08);
-            border: 1px solid rgba(99, 102, 241, 0.2);
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            margin-bottom: 1.2rem;
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-        }
-
-        .ctf-stat-item {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .ctf-stat-value {
-            font-weight: 700;
-            font-size: 0.95rem;
-            color: #cbd5e1;
-        }
-
-        .ctf-stat-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-top: auto;
-        }
-
-        .tag {
-            font-size: 0.75rem;
-            font-weight: 600;
-            padding: 0.3rem 0.65rem;
-            background: rgba(255, 255, 255, 0.04);
-            color: #cbd5e1;
-            border-radius: 6px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .tag-hard {
-            color: #38bdf8;
-            background: rgba(56, 189, 248, 0.1);
-            border-color: rgba(56, 189, 248, 0.2);
-        }
-
-        .tag-soft {
-            color: #e0e7ff;
-            background: rgba(165, 180, 252, 0.1);
-            border-color: rgba(165, 180, 252, 0.2);
-        }
-
-        .lab-links {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 1.2rem;
-            font-size: 0.85rem;
-        }
-
-        .lab-links a {
-            color: #a5b4fc;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .lab-links a:hover {
-            color: #e0e7ff;
-        }
-
-        /* --- TIMELINE STYLES --- */
-        .timeline-container {
-            position: relative;
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 2rem 0;
-        }
-
-        .timeline-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 20px;
-            height: 100%;
-            width: 2px;
-            background: linear-gradient(to bottom, #6366f1, rgba(255, 255, 255, 0.05));
-        }
-
-        .timeline-section-title {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #a5b4fc;
-            margin: 2.5rem 0 1.5rem 0;
-            padding-left: 50px;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 2.2rem;
-            padding-left: 50px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 13px;
-            top: 5px;
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            background: var(--bg-dark);
-            border: 3px solid #6366f1;
-            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
-        }
-
-        .timeline-dot.pro {
-            border-color: #38bdf8;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-        }
-
-        .timeline-content {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid var(--border-alpha);
-            border-radius: 16px;
-            padding: 1.6rem;
-            backdrop-filter: blur(16px);
-            transition: all 0.3s ease;
-        }
-
-        .timeline-content:hover {
-            border-color: rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .timeline-date {
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #a5b4fc;
-            margin-bottom: 0.3rem;
-        }
-
-        .timeline-title {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-light);
-            margin-bottom: 0.2rem;
-        }
-
-        .timeline-org {
-            font-size: 0.95rem;
-            color: #cbd5e1;
-            font-weight: 500;
-            margin-bottom: 0.8rem;
-        }
-
-        .timeline-body {
-            color: var(--text-muted);
-            font-size: 0.93rem;
-            margin-bottom: 0.8rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 4rem 2rem;
-            color: rgba(255, 255, 255, 0.15);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.02);
-        }
-
-        @keyframes cosmicFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px) scale(0.98);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-    </style>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bianca Pons — Cybersécurité & Réseaux</title>
+<meta name="description" content="Portfolio de Bianca Pons, étudiante B2 Cybersécurité & Réseaux à Bordeaux Ynov Campus. Recherche de stage 2027.">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0c0b; --bg2:#131311; --ink:#efebe3; --mute:#8d897f; --line:#2a2925;
+  --acid:#c8ff3e; --amber:#ffb547;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --pad:clamp(1.25rem,4vw,3rem);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+::selection{background:var(--acid);color:#000}
+a{color:inherit}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;text-transform:uppercase}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;background:var(--acid);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--pad);background:linear-gradient(var(--bg) 25%,transparent)}
+.logo{font-family:var(--mono);font-size:.85rem;text-decoration:none}
+.logo b{color:var(--acid);font-weight:500}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--mute);transition:color .3s;display:flex;align-items:center;gap:.4rem}
+.nav-links a::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--acid);transform:scale(0);transition:transform .3s var(--ease)}
+.nav-links a:hover,.nav-links a.on{color:var(--ink)}
+.nav-links a.on::before{transform:scale(1)}
+#lang{background:none;border:1px solid var(--line);color:var(--mute);padding:.35rem .7rem;border-radius:99px;cursor:pointer;transition:border-color .3s}
+#lang:hover{border-color:var(--acid)}
+#lang .on{color:var(--ink)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:7rem 0 clamp(4rem,9vh,6rem);overflow:hidden}
+#grid{position:absolute;inset:0;width:100%;height:100%}
+.hero-inner{position:relative;width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem;pointer-events:none}
+.hero-inner>*{pointer-events:auto}
+.kicker{grid-column:1/-1;display:flex;align-items:center;gap:.7rem;color:var(--mute);opacity:0;animation:fade .8s .5s forwards}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--acid);animation:pulse 2.2s infinite}
+.hero-name{font-family:var(--serif);font-weight:400;font-size:clamp(4.5rem,17vw,15.5rem);line-height:.84;letter-spacing:-.025em}
+.hero-name .line{display:block;overflow:hidden;padding-bottom:.05em}
+.hero-name .line>span{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
+.hero-name .line:nth-child(2){padding-left:11vw}
+.hero-name .line:nth-child(2)>span{animation-delay:.12s}
+.acid{color:var(--acid);font-style:normal}
+.term{width:min(430px,100%);border:1px solid var(--line);background:rgba(19,19,17,.85);backdrop-filter:blur(6px);border-radius:6px;font-family:var(--mono);font-size:.78rem;opacity:0;animation:fade .8s .8s forwards}
+.term-bar{display:flex;gap:6px;align-items:center;padding:.6rem .8rem;border-bottom:1px solid var(--line)}
+.term-bar span{width:9px;height:9px;border-radius:50%;background:#2f2e2a}
+.term-bar b{margin-left:auto;font-weight:400;color:var(--mute)}
+#term-out{padding:1rem;min-height:12.5em;white-space:pre-wrap;color:var(--mute);line-height:1.75;font-family:inherit}
+#term-out .p{color:var(--acid)}
+#term-out .c{color:var(--ink)}
+.caret{display:inline-block;width:.55em;height:1.05em;background:var(--acid);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.scroll-hint{position:absolute;left:var(--pad);bottom:1.4rem;color:var(--mute);text-decoration:none;display:flex;gap:.6rem;align-items:center}
+.scroll-hint i{display:block;width:1px;height:28px;background:var(--line);position:relative;overflow:hidden}
+.scroll-hint i::after{content:'';position:absolute;inset:0;background:var(--acid);animation:drip 1.8s infinite}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-name .line:nth-child(2){padding-left:0}}
+
+/* sections */
+section{position:relative;padding:clamp(6rem,14vh,10rem) 0}
+.sec-label{color:var(--mute);display:flex;gap:.9rem;align-items:center;margin-bottom:2.5rem}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.title{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,7vw,6rem);line-height:.95;letter-spacing:-.015em}
+.title em{color:var(--acid)}
+.lead{color:var(--mute);max-width:56ch;margin-top:1.2rem}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(220px,330px) 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.photo{position:sticky;top:6rem}
+.photo img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;filter:grayscale(1) contrast(1.05);transition:filter .7s}
+.photo:hover img{filter:none}
+.photo figcaption{margin-top:.8rem;color:var(--mute);display:flex;justify-content:space-between}
+.scrub{font-family:var(--serif);font-size:clamp(1.8rem,3.3vw,2.9rem);line-height:1.15}
+.scrub .w{opacity:.14;transition:opacity .35s}
+.scrub .w.on{opacity:1}
+.about-sub{color:var(--mute);margin-top:2rem;max-width:58ch}
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:2rem;margin-top:3rem;border-top:1px solid var(--line)}
+.facts div{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.skills h3{font-family:var(--mono);font-weight:400;font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);padding:.3rem .8rem;border-radius:99px;font-size:.88rem;transition:border-color .3s,color .3s}
+.chip:hover{border-color:var(--acid);color:var(--acid)}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}.photo{position:relative;top:0;max-width:280px}.skills,.facts{grid-template-columns:1fr}}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.3rem 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:2.5rem;font-family:var(--serif);font-size:clamp(2rem,5vw,4rem);line-height:1.1;will-change:transform}
+.marquee-track i{color:var(--acid);font-style:normal}
+
+/* horizontal work */
+.hs{padding:0}
+.hs-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2.2rem}
+.hs-head{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.hs-head .sec-label{margin-bottom:1.2rem}
+.hs-count{color:var(--mute);white-space:nowrap}
+.hs-count b{color:var(--ink);font-weight:400}
+.hs-track{display:flex;gap:1.5rem;padding:0 var(--pad);width:max-content;will-change:transform}
+.card{width:clamp(300px,33vw,450px);min-height:min(56vh,470px);border:1px solid var(--line);background:var(--bg2);border-radius:6px;padding:1.7rem;display:flex;flex-direction:column;transition:border-color .35s,opacity .9s var(--ease),transform .9s var(--ease)}
+.card:hover{border-color:var(--acid)}
+.card-top{display:flex;justify-content:space-between;gap:1rem;color:var(--mute)}
+.card-num{font-family:var(--serif);font-size:4.8rem;line-height:1;color:transparent;-webkit-text-stroke:1px #3a3934;margin:1rem 0 .3rem;transition:-webkit-text-stroke-color .35s}
+.card:hover .card-num{-webkit-text-stroke-color:var(--acid)}
+.card h3{font-family:var(--serif);font-weight:400;font-size:1.95rem;line-height:1.05;margin-bottom:.8rem}
+.card p{color:var(--mute);font-size:.94rem}
+.card ul{list-style:none;margin-top:1rem;color:var(--mute);font-size:.9rem}
+.card li::before{content:'→ ';color:var(--acid)}
+.tags{margin-top:auto;padding-top:1.5rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-family:var(--mono);font-size:.68rem;padding:.22rem .55rem;border:1px solid var(--line);border-radius:3px;color:var(--mute)}
+.card-link{margin-top:1.1rem;align-self:flex-start;font-family:var(--mono);font-size:.75rem;text-decoration:none;border-bottom:1px solid var(--acid);padding-bottom:2px}
+.card-link:hover{color:var(--acid)}
+.status{display:inline-flex;gap:.45rem;align-items:center}
+.status::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.s-done{color:var(--acid)} .s-prog{color:var(--amber)} .s-plan{color:var(--mute)}
+@media(max-width:900px){
+  .hs{padding:6rem 0}
+  .hs-sticky{position:relative;height:auto;overflow:visible}
+  .hs-track{flex-direction:column;width:auto;transform:none!important}
+  .card{width:auto;min-height:0}
+  .hs-count{display:none}
+}
+
+/* ctf */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);margin:3.5rem 0 4rem}
+.stat{padding:2rem 1.2rem;border-right:1px solid var(--line)}
+.stat:first-child{padding-left:0}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(3rem,6vw,5.4rem);line-height:1;margin-bottom:.6rem}
+.stat b sup{font-size:.4em;color:var(--acid)}
+.stat>span{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.row{display:grid;grid-template-columns:130px 1fr auto;gap:2rem;padding:1.9rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .when{color:var(--mute);padding-top:.5rem}
+.row h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.1;transition:color .3s,transform .5s var(--ease)}
+.row:hover h3{color:var(--acid);transform:translateX(8px)}
+.row .where{color:var(--mute);margin-top:.3rem}
+.row p{color:var(--mute);max-width:62ch;margin-top:.7rem}
+.diff{align-self:start;margin-top:.5rem;font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;border:1px solid currentColor;padding:.2rem .55rem;border-radius:3px}
+.d-hard{color:#ff6b8b} .d-mid{color:var(--amber)} .d-reg{color:var(--acid)}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(3){padding-left:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}.row{grid-template-columns:1fr;gap:.5rem}.diff{justify-self:start}}
+
+/* certs */
+.cert{display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem;padding:2.2rem 0;border-top:1px solid var(--line)}
+.cert:last-child{border-bottom:1px solid var(--line)}
+.cert h3{font-family:var(--serif);font-weight:400;font-size:2.2rem;line-height:1.05}
+.cert h3 small{display:block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-top:.5rem}
+.cert p{color:var(--mute)}
+.steps{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 0;margin-top:1.3rem}
+.step{font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);display:flex;align-items:center;gap:.5rem}
+.step i{width:9px;height:9px;border:1px solid var(--mute);border-radius:50%}
+.step.on{color:var(--ink)}
+.step.on i{background:var(--acid);border-color:var(--acid)}
+.step+.step::before{content:'';width:34px;height:1px;background:var(--line);margin:0 .7rem}
+@media(max-width:800px){.cert{grid-template-columns:1fr;gap:1rem}}
+
+/* timeline */
+.tl{position:relative;margin-top:3.5rem;padding-left:3rem}
+.tl::before,.tl-fill{content:'';position:absolute;left:7px;top:0;bottom:0;width:1px;background:var(--line)}
+.tl-fill{background:var(--acid);transform-origin:top;transform:scaleY(0)}
+.tl-group{color:var(--acid);margin:3.5rem 0 1.8rem}
+.tl-group:first-of-type{margin-top:0}
+.tl-item{position:relative;display:grid;grid-template-columns:190px 1fr;gap:2rem;padding-bottom:2.6rem}
+.tl-item::before{content:'';position:absolute;left:calc(-3rem + 3px);top:.55rem;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1px solid var(--mute);transition:background .5s,border-color .5s}
+.tl-item.in::before{background:var(--acid);border-color:var(--acid)}
+.tl-date{color:var(--mute);padding-top:.45rem}
+.tl-item h3{font-family:var(--serif);font-weight:400;font-size:1.75rem;line-height:1.1}
+.tl-org{opacity:.75;font-size:.95rem;margin:.25rem 0 .5rem}
+.tl-item p{color:var(--mute);font-size:.95rem;max-width:60ch}
+.tl-item .tags{padding-top:.9rem}
+@media(max-width:700px){.tl{padding-left:2rem}.tl-item::before{left:calc(-2rem + 3px)}.tl-item{grid-template-columns:1fr;gap:.2rem}}
+
+/* contact */
+.contact{min-height:90vh;display:flex;flex-direction:column;justify-content:center}
+.big-mail{display:inline-block;position:relative;margin:2.5rem 0 3rem;font-family:var(--serif);font-size:clamp(1.7rem,6vw,5.2rem);line-height:1.05;text-decoration:none;overflow-wrap:anywhere}
+.big-mail::after{content:'';position:absolute;left:0;bottom:-.08em;height:2px;width:100%;background:var(--acid);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.big-mail:hover::after{transform:scaleX(1)}
+.links{display:flex;gap:2.2rem;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);transition:color .3s}
+.links a:hover{color:var(--acid)}
+footer{border-top:1px solid var(--line);padding:1.6rem var(--pad);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--mute)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+@keyframes rise{to{transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes blink{50%{opacity:0}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,62,.55)}70%{box-shadow:0 0 0 10px rgba(200,255,62,0)}100%{box-shadow:0 0 0 0 rgba(200,255,62,0)}}
+@keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal,.hero-name .line>span{opacity:1;transform:none}
+  .kicker,.term{opacity:1}
+}
+</style>
 </head>
 <body>
 
-    <nav>
-        <div class="nav-container">
-            <div class="logo">BP . PORTFOLIO</div>
-            <div class="nav-right">
-                <div class="nav-menu">
-                    <button class="tab-btn active" id="btn-accueil" onclick="openTab(event, 'accueil')">Présentation</button>
-                    <button class="tab-btn" id="btn-ecole" onclick="openTab(event, 'ecole')">Projets École</button>
-                    <button class="tab-btn" id="btn-labs" onclick="openTab(event, 'labs')">Labs & Certifs</button>
-                    <button class="tab-btn" id="btn-ctf" onclick="openTab(event, 'ctf')">CTF</button>
-                    <button class="tab-btn" id="btn-parcours" onclick="openTab(event, 'parcours')">Parcours</button>
-                </div>
-                <button class="lang-btn" onclick="toggleLanguage()" id="lang-switcher">
-                    <span>FR</span> 🇫🇷
-                </button>
-            </div>
-        </div>
-    </nav>
+<div class="progress"></div>
 
-    <main>
-        <!-- ONGLET ACCUEIL / PRESENTATION -->
-        <div id="accueil" class="tab-content active">
-            <div class="profile-container">
-                
-                <!-- COLONNE GAUCHE : PHOTO + SKILLS DESOUS -->
-                <div class="profile-sidebar">
-                    <div class="profile-image-wrapper">
-                        <img src="moi.png" alt="Bianca PONS" class="profile-image">
-                    </div>
+<nav>
+  <a href="#top" class="logo">bianca<b>@</b>pons:~$</a>
+  <ul class="nav-links mono">
+    <li><a href="#about" data-en="Profile">Profil</a></li>
+    <li><a href="#work" data-en="Work">Projets</a></li>
+    <li><a href="#ctf">CTF</a></li>
+    <li><a href="#certs" data-en="Certs">Certifs</a></li>
+    <li><a href="#path" data-en="Background">Parcours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button id="lang" class="mono" aria-label="Changer de langue / Switch language"><span data-l="fr" class="on">FR</span> / <span data-l="en">EN</span></button>
+</nav>
 
-                    <!-- HARD SKILLS DESOUS LA PHOTO -->
-                    <div class="sidebar-skills-block">
-                        <div class="sidebar-skill-title" id="title-hard-skills">Hard Skills (Technique)</div>
-                        <div class="tech-tags">
-                            <span class="tag tag-hard">Wireshark</span>
-                            <span class="tag tag-hard">Active Directory</span>
-                            <span class="tag tag-hard">Réseaux D'entreprise</span>
-                            <span class="tag tag-hard">Reverse Proxy</span>
-                            <span class="tag tag-hard">Linux</span>
-                            <span class="tag tag-hard">Golang</span>
-                            <span class="tag tag-hard">HTML / CSS / JS</span>
-                        </div>
-                    </div>
-
-                    <!-- SOFT SKILLS DESOUS LA PHOTO -->
-                    <div class="sidebar-skills-block">
-                        <div class="sidebar-skill-title" id="title-soft-skills">Soft Skills (Qualités)</div>
-                        <div class="tech-tags">
-                            <span class="tag tag-soft" id="sk-1">Travail d'équipe</span>
-                            <span class="tag tag-soft" id="sk-2">Aisance relationnelle</span>
-                            <span class="tag tag-soft" id="sk-3">Polyvalence</span>
-                            <span class="tag tag-soft" id="sk-4">Autonomie</span>
-                            <span class="tag tag-soft" id="sk-5">Curiosité</span>
-                            <span class="tag tag-soft" id="sk-6">Rigueur</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- COLONNE DROITE : DESCRIPTION ET CONTACT -->
-                <div class="profile-info">
-                    <h1>Bianca PONS</h1>
-                    <h2 id="hero-title">Étudiante en B2 Cybersécurité & Réseaux</h2>
-                    <p id="hero-desc">Je suis passionnée par la sécurité informatique et les infrastructures réseaux depuis mon plus jeune âge. Grâce à mes différentes expériences professionnelles et mon cursus au sein de Bordeaux Ynov Campus, j'ai acquis une réelle polyvalence et une capacité à m'adapter rapidement aux environnements techniques. Membre active de l'équipe CTF, je développe mes compétences à travers des exercices pratiques et la résolution continue de challenges.</p>
-
-                    <div class="tech-tags" style="margin-top: 1rem;">
-                        <span class="tag" style="color: #a5b4fc; border-color: rgba(165, 180, 252, 0.2)">Bordeaux Ynov Campus</span>
-                        <span class="tag" id="tag-search" style="color: #38bdf8; border-color: rgba(56, 189, 248, 0.2)">Recherche de Stage 2027</span>
-                    </div>
-
-                    <div class="extra-info-grid">
-                        <div class="extra-info-item">
-                            🚗 <span id="info-driver">Permis B (Véhiculée)</span>
-                        </div>
-                        <div class="extra-info-item">
-                            🌐 <span id="info-lang">Français (Maternelle) | Anglais (B2)</span>
-                        </div>
-                    </div>
-                    
-                         <div class="contact-section">
-                                <div class="contact-title" id="contact-heading">Me contacter</div>
-                                <div class="contact-links" style="display: flex; flex-direction: column; gap: 0.8rem; align-items: flex-start; justify-content: flex-start;">
-                                    
-                                    <!-- Ligne 1 : Email et Téléphone -->
-                                    <div class="contact-row" style="display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: flex-start; width: 100%;">
-                                        <a href="mailto:Bianca.Pons.Pro@gmail.com" class="contact-item">
-                                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                                            <span>Bianca.Pons.Pro@gmail.com</span>
-                                        </a>
-                                        </div>
-                                    </div>
-                            
-                                    <!-- Ligne 2 : LinkedIn, GitHub et Hack The Box -->
-                                    <div class="contact-row" style="display: flex; flex-wrap: wrap; gap: 1.2rem; align-items: center; justify-content: flex-start; width: 100%;">
-                                        <a href="https://www.linkedin.com/in/bianca-pons-888a20383/?skipRedirect=true" target="_blank" class="contact-item">
-                                            <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-                                            <span>LinkedIn</span>
-                                        </a>
-                                        <a href="https://github.com/BiancaPONS" target="_blank" class="contact-item">
-                                            <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
-                                            <span>GitHub</span>
-                                        </a>
-                                        <a href="https://profile.hackthebox.com/profile/019f41be-5718-70d6-8b74-34639415c36a" target="_blank" class="contact-item">
-                                            <svg viewBox="0 0 24 24" style="fill: #9fef00;"><path d="M11.996 0L1.137 6.264v11.458L12 24l10.863-6.278V6.264L11.996 0zm7.986 16.035l-7.986 4.61-7.987-4.61V7.951l7.987-4.609 7.986 4.61v8.084zm-3.993-5.767l-3.993 2.305-3.993-2.305V5.649l3.993-2.305 3.993 2.305v4.619z"/></svg>
-                                            <span>Hack The Box</span>
-                                        </a>
-                                    </div>
-                            
-                                </div>
-                            </div>
-                    
-                </div>
-            </div>
-        </div>
-
-        <!-- ONGLET PROJETS ECOLE -->
-        <div id="ecole" class="tab-content">
-            <div class="tab-header">
-                <h2 id="ecole-title">Projets Académiques</h2>
-                <p id="ecole-subtitle" style="color: var(--text-muted);">Livrables et applications développés au cours de mon cursus informatique.</p>
-            </div>
-            <div class="project-grid">
-                <div class="project-card">
-                    <div class="card-header-flex">
-                        <h3 id="p1-title">Send Security — Messagerie Sécurisée</h3>
-                        <span class="badge badge-done" id="p1-status">Terminé</span>
-                    </div>
-                    <p id="p1-desc">Conception d'une application de messagerie sécurisée client-serveur opérant avec chiffrement des messages et authentification renforcée.</p>
-                    <ul id="p1-list">
-                        <li>Chiffrement des communications de bout en bout</li>
-                        <li>Authentification sécurisée par clé USB</li>
-                        <li>Gestion de la base de données utilisateurs</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tag">Sécurité Applicative</span>
-                        <span class="tag">Authentification USB</span>
-                        <span class="tag">Chiffrement</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="card-header-flex">
-                        <h3 id="p3-title">Projet RED — Jeu en Terminal</h3>
-                        <span class="badge badge-done" id="p3-status">Terminé</span>
-                    </div>
-                    <p id="p3-desc">Programmation en équipe d'un jeu de rôle complet jouable directement dans le terminal de commande.</p>
-                    <ul id="p3-list">
-                        <li>Arbres de choix logiques et scénario dynamique</li>
-                        <li>Gestion des combats au tour par tour</li>
-                        <li>Développement structuré en langage Golang</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tag">Golang</span>
-                        <span class="tag">Algorithmique</span>
-                        <span class="tag">Travail en Équipe</span>
-                    </div>
-                </div>
-
-                <div class="project-card">
-                    <div class="card-header-flex">
-                        <h3 id="p2-title">Forum Gaming & Matchmaking</h3>
-                        <span class="badge badge-done" id="p2-status">Terminé</span>
-                    </div>
-                    <p id="p2-desc">Développement d'une plateforme communautaire Web pour connecter les joueurs selon leurs profils de jeux.</p>
-                    <ul id="p2-list">
-                        <li>Système de "Match & Swipe" entre profils</li>
-                        <li>Connexion via Google SSO et API Steam</li>
-                        <li>Intégration HTML/CSS/JavaScript</li>
-                    </ul>
-                    <div class="tech-tags">
-                        <span class="tag">Intégration API</span>
-                        <span class="tag">OAuth / SSO</span>
-                        <span class="tag">Web Dev</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- ONGLET LABS PERSO -->
-           <div id="labs" class="tab-content">
-        <div class="tab-header">
-            <h2 id="labs-title">Labs & Certifications</h2>
-            <p id="labs-subtitle" style="color: var(--text-muted);">Laboratoires pratiques, environnements de test et objectifs de certification en cybersécurité.</p>
-        </div>
-    
-        <div style="display: flex; flex-direction: column; gap: 3rem;">
-            <div>
-                
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div class="card-header-flex">
-                            <h3 id="lbl-aws-title">Sécurisation d'Infrastructures Cloud AWS</h3>
-                            <span class="badge badge-done" id="lbl-status-done1">Terminé</span>
-                        </div>
-                        <p id="lbl-aws-desc">Conception et durcissement d'une infrastructure AWS respectant le principe du moindre privilège : profils IAM limités, instance EC2 Ubuntu cloisonnée et traçabilité CloudTrail complète.</p>
-                        <div class="tech-tags">
-                            <span class="tag">AWS IAM</span>
-                            <span class="tag">EC2</span>
-                            <span class="tag">S3 Private</span>
-                            <span class="tag">CloudTrail</span>
-                        </div>
-                        <div class="lab-links">
-                            <a href="https://github.com/BiancaPONS/aws-security-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        </div>
-                    </div>
-    
-                    <div class="project-card">
-                        <div class="card-header-flex">
-                            <h3 id="lbl-linux-title">Durcissement Système Linux</h3>
-                            <span class="badge badge-done" id="lbl-status-done2">Terminé</span>
-                        </div>
-                        <p id="lbl-linux-desc">Mise en place de mécanismes fondamentaux de défense OS sur serveur Ubuntu : gestion des privilèges (chmod/chown), cloisonnement SSH, pare-feu UFW et corrélation des journaux système auth.log.</p>
-                        <div class="tech-tags">
-                            <span class="tag">Linux Ubuntu</span>
-                            <span class="tag">SSH Hardening</span>
-                            <span class="tag">UFW Firewall</span>
-                            <span class="tag">Log Analysis</span>
-                        </div>
-                        <div class="lab-links">
-                            <a href="https://github.com/BiancaPONS/linux-security-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        </div>
-                    </div>
-    
-                    <div class="project-card">
-                        <div class="card-header-flex">
-                            <h3 id="lbl-siem-title">Déploiement SIEM & Mini-SOC Domestique</h3>
-                            <span class="badge badge-progress" id="lbl-status-prog">En cours</span>
-                        </div>
-                        <p id="lbl-siem-desc">Centralisation des événements de sécurité à l'aide de la stack Wazuh (SIEM open-source). Configuration d'agents de collecte, création de règles de détection et tableaux de bord d'analyse.</p>
-                        <div class="tech-tags">
-                            <span class="tag">Wazuh SIEM</span>
-                            <span class="tag">ELK Stack</span>
-                            <span class="tag">SOC Analyst</span>
-                            <span class="tag">Threat Detection</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-    
-            <div>
-                <div style="font-size: 1.05rem; font-weight: 700; color: #a5b4fc; margin-bottom: 1.2rem; text-transform: uppercase; letter-spacing: 0.05em;" id="certs-section-title">
-                    Certifications
-                </div>
-    
-                <div class="project-grid">
-                    <div class="project-card">
-                        <div class="card-header-flex">
-                            <h3 id="cert1-title">HTB CJCA — Junior Cybersecurity Analyst</h3>
-                            <span class="badge badge-progress" id="cert1-status">En cours de passage</span>
-                        </div>
-                        <p id="cert1-desc">Parcours orienté pratique couvrant les fondamentaux de la cybersécurité, les systèmes d'exploitation, les outils offensifs et défensifs, l'analyse de logs, les tactiques d'attaque ainsi que les méthodologies utilisées en pentest et en SOC. Objectif visé pour l'été.</p>
-                        <div class="tech-tags">
-                            <span class="tag">Hack The Box</span>
-                            <span class="tag">Log Analysis</span>
-                            <span class="tag">Offensive & Defensive</span>
-                            <span class="tag">SOC Basics</span>
-                        </div>
-                    </div>
-    
-                    <div class="project-card">
-                        <div class="card-header-flex">
-                            <h3 id="cert2-title">HTB CDSA — SOC Analyst</h3>
-                            <span class="badge badge-future" id="cert2-status">En projet</span>
-                        </div>
-                        <p id="cert2-desc">Certification visée après la CJCA afin d'approfondir mes compétences en détection, investigation, corrélation d'événements et analyse opérationnelle en environnement SOC.</p>
-                        <div class="tech-tags">
-                            <span class="tag">SOC</span>
-                            <span class="tag">Threat Detection</span>
-                            <span class="tag">Investigation</span>
-                            <span class="tag">Blue Team</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- HERO -->
+<header class="hero" id="top">
+  <canvas id="grid" aria-hidden="true"></canvas>
+  <div class="wrap hero-inner">
+    <p class="kicker mono"><span class="dot"></span><span data-en="Looking for an internship — 2027">Recherche de stage — 2027</span></p>
+    <h1 class="hero-name"><span class="line"><span>Bianca</span></span><span class="line"><span><em>Pons</em><span class="acid">.</span></span></span></h1>
+    <div class="term" aria-label="Terminal">
+      <div class="term-bar"><span></span><span></span><span></span><b>~/bianca</b></div>
+      <pre id="term-out"></pre>
     </div>
-                <!-- ONGLET CTF GAMIFIÉ -->
-                <div id="ctf" class="tab-content">
-            <div class="tab-header">
-                <h2 id="ctf-title">Compétitions & Capture The Flag</h2>
-                <p id="ctf-subtitle" style="color: var(--text-muted);">Résolutions d'épreuves, classements, méthodologie et esprit de compétition.</p>
+  </div>
+  <a class="scroll-hint mono" href="#about"><i></i>scroll</a>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="sec-label mono">01 — <span data-en="Profile">Profil</span></div>
+    <div class="about-grid">
+      <figure class="photo reveal">
+        <img src="moi.png" alt="Bianca Pons">
+        <figcaption class="mono"><span>Bordeaux</span><span>Ynov Campus</span></figcaption>
+      </figure>
+      <div>
+        <p class="scrub" data-en="I've been drawn to IT security and networks for as long as I can remember. I'm a second-year Cybersecurity &amp; Networks student at Bordeaux Ynov Campus, a member of the SSI lab CTF team, and I build my own labs — AWS, Linux, SIEM — to understand hands-on what I'm defending.">Passionnée de sécurité informatique et de réseaux depuis toujours, je suis en deuxième année de Bachelor Cybersécurité &amp; Réseaux à Bordeaux Ynov Campus, membre de l'équipe CTF du labo SSI, et je monte mes propres labs — AWS, Linux, SIEM — pour comprendre concrètement ce que je défends.</p>
+        <p class="about-sub reveal" data-en="My jobs in retail and food service made me versatile and quick to adapt under pressure — qualities I rely on just as much in a CTF as in a technical environment.">Mes expériences en vente et en restauration m'ont rendue polyvalente et rapide à m'adapter sous pression — des qualités qui me servent autant en CTF qu'en environnement technique.</p>
+
+        <dl class="facts reveal">
+          <div><dt data-en="Education">Formation</dt><dd data-en="B2 Cybersecurity &amp; Networks">B2 Cybersécurité &amp; Réseaux</dd></div>
+          <div><dt data-en="Looking for">Recherche</dt><dd data-en="Internship · 2027">Stage · 2027</dd></div>
+          <div><dt data-en="Languages">Langues</dt><dd data-en="French (native) · English (B2)">Français (natif) · Anglais (B2)</dd></div>
+          <div><dt data-en="Mobility">Mobilité</dt><dd data-en="Driver's licence, own car">Permis B, véhiculée</dd></div>
+        </dl>
+
+        <div class="skills reveal">
+          <div>
+            <h3 data-en="Technical">Technique</h3>
+            <div class="chips">
+              <span class="chip">Wireshark</span><span class="chip">Active Directory</span>
+              <span class="chip" data-en="Corporate networks">Réseaux d'entreprise</span><span class="chip">Reverse Proxy</span>
+              <span class="chip">Linux</span><span class="chip">Wazuh</span><span class="chip">AWS</span>
+              <span class="chip">Golang</span><span class="chip">HTML / CSS / JS</span>
             </div>
-            <div class="project-grid">
-                
-                <!-- CARTE 1 : CTF Forensic & OSINT -->
-                <div class="project-card">
-                    <div class="card-header-flex">
-                        <h3 id="ctf1-title">CTF Forensic & OSINT — Investigation Judiciaire</h3>
-                        <span class="badge badge-ctf-diff" id="ctf1-diff">Intermédiaire</span>
-                    </div>
-                
-                    <div class="card-meta-line">
-                        <span>📍 <span id="ctf1-loc">Bordeaux (48h Non-Stop)</span></span>
-                        <span>📅 <span id="ctf1-date">Édition 2025/2026</span></span>
-                    </div>
-                
-                    <p id="ctf1-desc">
-                        Scénario d'espionnage industriel (drones militaires) organisé par Ynov en partenariat avec une entreprise dont c'est la spécialité. Analyse de dumps de 3 smartphones cibles via Autopsy. Recherche de preuves, analyse d'artefacts et reconstruction de la timeline d'infection.
-                    </p>
-                
-                    <div class="tech-tags">
-                        <span class="tag">Autopsy</span>
-                        <span class="tag">Digital Forensics</span>
-                        <span class="tag">OSINT</span>
-                        <span class="tag">Investigation</span>
-                    </div>
-                </div>
-        
-                <!-- CARTE 2 : La Sthack -->
-                <div class="project-card">
-                    <div class="card-header-flex">
-                        <h3 id="ctf2-title">CTF La Sthack 2026</h3>
-                        <span class="badge badge-ctf-diff" id="ctf2-diff">Avancé</span>
-                    </div>
-                    <div class="card-meta-line">
-                        <span>📍 <span id="ctf2-loc">Mairie de Bordeaux</span></span>
-                        <span>📅 <span id="ctf2-date">Mai 2026</span></span>
-                    </div>
-                    <div class="ctf-stats-box">
-                        <div class="ctf-stat-item">
-                            <span class="ctf-stat-value" id="ctf2-rank">9 ème</span>
-                            <span class="ctf-stat-label" id="ctf2-rank-lbl">Sur 30 équipes</span>
-                        </div>
-                    </div>
-                    <p id="ctf2-desc">Participation à la compétition phare de Bordeaux réunissant plus de 150 participants. J'ai été invitée par l'équipe Féminine CEFCYS (Cercle des Femmes de la Cybersécurité).</p>
-                    <div class="tech-tags">
-                        <span class="tag">Web & Network</span>
-                        <span class="tag">Teamwork</span>
-                        <span class="tag">Time Management</span>
-                    </div>
-                </div>
-        
-                <!-- CARTE 3 : Labo SSI Ynov -->
-                <div class="project-card">
-                    <div class="card-header-flex">
-                        <h3 id="ctf3-title">Membre de l'Équipe CTF (Labo SSI Ynov)</h3>
-                        <span class="badge badge-done" id="ctf3-diff">Régulier</span>
-                    </div>
-                    <div class="card-meta-line">
-                        <span>📍 <span id="ctf3-loc">Ynov Bordeaux</span></span>
-                        <span>📅 <span id="ctf3-date">2025 - Présent</span></span>
-                    </div>
-                    <p id="ctf3-desc">Intégration officielle de l'équipe de CTF du labo SSI de l'école. Entraînements hebdomadaires sur Hack The Box, partages de connaissances sur les vulnérabilités et entraide inter-promotions. Participation à des CTF tout au long de l'année.</p>
-                    <div class="tech-tags">
-                        <span class="tag">Hack The Box</span>
-                        <span class="tag">Réseau & Web</span>
-                        <span class="tag">Esprit d'Équipe</span>
-                    </div>
-                </div>
-        
+          </div>
+          <div>
+            <h3 data-en="Qualities">Qualités</h3>
+            <div class="chips">
+              <span class="chip" data-en="Teamwork">Travail d'équipe</span><span class="chip" data-en="People skills">Aisance relationnelle</span>
+              <span class="chip" data-en="Versatility">Polyvalence</span><span class="chip" data-en="Autonomy">Autonomie</span>
+              <span class="chip" data-en="Curiosity">Curiosité</span><span class="chip" data-en="Rigour">Rigueur</span>
             </div>
+          </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-        <!-- ONGLET PARCOURS (TIMELINE EXPOSANT LE CV) -->
-        <div id="parcours" class="tab-content">
-            <div class="tab-header">
-                <h2 id="parcours-title">Mon Parcours</h2>
-                <p id="parcours-subtitle" style="color: var(--text-muted);">Frise chronologique de mes formations académiques, de mon stage d'initiative et de mes expériences professionnelles.</p>
-            </div>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Wireshark</span><i>/</i><span>Active Directory</span><i>/</i><span><em>Blue Team</em></span><i>/</i><span>Wazuh</span><i>/</i><span>Autopsy</span><i>/</i><span>Hack The Box</span><i>/</i><span><em>SOC</em></span><i>/</i><span>Linux</span><i>/</i><span>AWS IAM</span><i>/</i>
+    <span>Wireshark</span><i>/</i><span>Active Directory</span><i>/</i><span><em>Blue Team</em></span><i>/</i><span>Wazuh</span><i>/</i><span>Autopsy</span><i>/</i><span>Hack The Box</span><i>/</i><span><em>SOC</em></span><i>/</i><span>Linux</span><i>/</i><span>AWS IAM</span><i>/</i>
+  </div>
+</div>
 
-            <div class="timeline-container">
-                
-                <!-- SECTION FORMATION -->
-                <div class="timeline-section-title" id="sec-edu-title">🎓 Formations Académiques</div>
+<!-- WORK (horizontal scroll) -->
+<section id="work" class="hs">
+  <div class="hs-sticky">
+    <div class="wrap hs-head">
+      <div>
+        <div class="sec-label mono">02 — <span data-en="Projects &amp; labs">Projets &amp; labs</span></div>
+        <h2 class="title" data-en="What I've &lt;em&gt;built&lt;/em&gt;.">Ce que j'ai <em>construit</em>.</h2>
+      </div>
+      <p class="hs-count mono"><b id="hs-idx">01</b> / 06</p>
+    </div>
+    <div class="hs-track">
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" id="t1-date">09/2025 - En cours (Diplôme prévu 2028)</div>
-                        <div class="timeline-title" id="t1-title">Bachelor Cybersécurité & Réseaux</div>
-                        <div class="timeline-org">Bordeaux Ynov Campus (33)</div>
-                        <div class="timeline-body" id="t1-body">Actuellement en B2. Compétences en administration réseau, sécurité des infrastructures, Linux, programmation et analyse système.</div>
-                    </div>
-                </div>
+      <article class="card reveal">
+        <div class="card-top mono"><span data-en="School">École</span><span class="status s-done" data-en="Done">Terminé</span></div>
+        <div class="card-num">01</div>
+        <h3 data-en="Send Security — secure messaging">Send Security — messagerie sécurisée</h3>
+        <p data-en="Client-server messaging app with message encryption and strengthened authentication.">Application de messagerie client-serveur avec chiffrement des messages et authentification renforcée.</p>
+        <ul>
+          <li data-en="End-to-end encryption">Chiffrement de bout en bout</li>
+          <li data-en="Authentication via USB key">Authentification par clé USB</li>
+          <li data-en="User database management">Gestion de la base utilisateurs</li>
+        </ul>
+        <div class="tags"><span class="tag">AppSec</span><span class="tag" data-en="Encryption">Chiffrement</span><span class="tag">USB auth</span></div>
+      </article>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2024 - 2025</div>
-                        <div class="timeline-title" id="t2-title">1ère Année de Licence de Droit</div>
-                        <div class="timeline-org">Université de Bordeaux (33)</div>
-                        <div class="timeline-body" id="t2-body">Avis de recherche et rigueur juridique, développement de capacités d'analyse de textes réglementaires et de méthodologie stricte.</div>
-                    </div>
-                </div>
+      <article class="card reveal">
+        <div class="card-top mono"><span data-en="School">École</span><span class="status s-done" data-en="Done">Terminé</span></div>
+        <div class="card-num">02</div>
+        <h3 data-en="Project RED — terminal RPG">Projet RED — RPG en terminal</h3>
+        <p data-en="A full role-playing game, built as a team, played straight from the command line.">Un jeu de rôle complet, développé en équipe, jouable directement dans le terminal.</p>
+        <ul>
+          <li data-en="Decision trees &amp; dynamic story">Arbres de choix et scénario dynamique</li>
+          <li data-en="Turn-based combat">Combats au tour par tour</li>
+          <li data-en="Structured Go codebase">Code structuré en Go</li>
+        </ul>
+        <div class="tags"><span class="tag">Golang</span><span class="tag" data-en="Algorithms">Algorithmique</span><span class="tag" data-en="Teamwork">Équipe</span></div>
+      </article>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">2024</div>
-                        <div class="timeline-title" id="t3-title">Baccalauréat Général</div>
-                        <div class="timeline-org">Lycée Jean Dautet — La Rochelle (17)</div>
-                        <div class="timeline-body" id="t3-body">Spécialités Mathématiques et Physique-Chimie.</div>
-                    </div>
-                </div>
+      <article class="card reveal">
+        <div class="card-top mono"><span data-en="School">École</span><span class="status s-done" data-en="Done">Terminé</span></div>
+        <div class="card-num">03</div>
+        <h3 data-en="Gaming forum &amp; matchmaking">Forum gaming &amp; matchmaking</h3>
+        <p data-en="Community web platform that matches players based on their gaming profiles.">Plateforme web communautaire qui met en relation les joueurs selon leurs profils.</p>
+        <ul>
+          <li data-en="Match &amp; swipe between profiles">Match &amp; swipe entre profils</li>
+          <li data-en="Google SSO and Steam API login">Connexion Google SSO et API Steam</li>
+          <li data-en="HTML/CSS/JS front end">Front en HTML/CSS/JS</li>
+        </ul>
+        <div class="tags"><span class="tag">OAuth / SSO</span><span class="tag">API</span><span class="tag">Web</span></div>
+      </article>
 
-                <!-- SECTION EXPÉRIENCES PRO & STAGE -->
-                <div class="timeline-section-title" id="sec-pro-title">💼 Expériences Professionnelles & Stage</div>
+      <article class="card reveal">
+        <div class="card-top mono"><span data-en="Personal lab">Lab perso</span><span class="status s-done" data-en="Done">Terminé</span></div>
+        <div class="card-num">04</div>
+        <h3 data-en="Securing an AWS infrastructure">Sécuriser une infra AWS</h3>
+        <p data-en="Least-privilege AWS setup: scoped IAM profiles, an isolated Ubuntu EC2 instance and full CloudTrail traceability.">Infrastructure AWS en moindre privilège : profils IAM restreints, instance EC2 Ubuntu cloisonnée et traçabilité CloudTrail complète.</p>
+        <div class="tags"><span class="tag">IAM</span><span class="tag">EC2</span><span class="tag">S3 private</span><span class="tag">CloudTrail</span></div>
+        <a class="card-link" href="https://github.com/BiancaPONS/aws-security-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </article>
 
-                <!-- STAGE DEKRA B1 -->
-                <div class="timeline-item">
-                    <div class="timeline-dot pro"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date" id="t4-date">Stage B1 (Initiative Personnelle)</div>
-                        <div class="timeline-title" id="t4-title">Stage Immersif – Réseaux D'entreprise & Infrastructure</div>
-                        <div class="timeline-org">DEKRA</div>
-                        <div class="timeline-body" id="t4-body">Stage non-obligatoire réalisé par pure volonté d'apprentissage. Immersion sur le terrain : découverte pratique de l'architecture des réseaux d'entreprise, administration de bases Active Directory (AD) et appréhension du fonctionnement/paramétrage des Reverse Proxies.</div>
-                        <div class="tech-tags">
-                            <span class="tag tag-hard">Réseaux D'entreprise</span>
-                            <span class="tag tag-hard">Active Directory</span>
-                            <span class="tag tag-hard">Reverse Proxy</span>
-                        </div>
-                    </div>
-                </div>
+      <article class="card reveal">
+        <div class="card-top mono"><span data-en="Personal lab">Lab perso</span><span class="status s-done" data-en="Done">Terminé</span></div>
+        <div class="card-num">05</div>
+        <h3 data-en="Linux system hardening">Durcissement Linux</h3>
+        <p data-en="Core OS defences on an Ubuntu server: permissions (chmod/chown), SSH lockdown, UFW firewall and auth.log analysis.">Défenses fondamentales sur un serveur Ubuntu : droits (chmod/chown), SSH verrouillé, pare-feu UFW et analyse d'auth.log.</p>
+        <div class="tags"><span class="tag">Ubuntu</span><span class="tag">SSH</span><span class="tag">UFW</span><span class="tag">Logs</span></div>
+        <a class="card-link" href="https://github.com/BiancaPONS/linux-security-lab" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </article>
 
-                <!-- EXPÉRIENCES CV (JOBS DE VENTE & SERVICE) -->
-                <div class="timeline-item">
-                    <div class="timeline-dot pro"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">07/2024 - 08/2024 & 07/2025 - 08/2025</div>
-                        <div class="timeline-title" id="t5-title">Vendeuse en Pâtisserie</div>
-                        <div class="timeline-org">Pâtisserie Payerat — Biscarrosse (40)</div>
-                        <div class="timeline-body" id="t5-body">Accueil et conseil client, mise en valeur des produits, prises de commande, maîtrise des règles d'hygiène alimentaire et gestion des encaissements.</div>
-                    </div>
-                </div>
+      <article class="card reveal">
+        <div class="card-top mono"><span data-en="Personal lab">Lab perso</span><span class="status s-prog" data-en="In progress">En cours</span></div>
+        <div class="card-num">06</div>
+        <h3 data-en="Home SIEM &amp; mini-SOC">SIEM &amp; mini-SOC maison</h3>
+        <p data-en="Centralising security events with Wazuh: collection agents, custom detection rules and analysis dashboards.">Centralisation des événements de sécurité avec Wazuh : agents de collecte, règles de détection et tableaux de bord d'analyse.</p>
+        <div class="tags"><span class="tag">Wazuh</span><span class="tag">ELK</span><span class="tag">Detection</span><span class="tag">SOC</span></div>
+      </article>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot pro"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">12/2024 - 03/2025</div>
-                        <div class="timeline-title" id="t6-title">Vendeuse en Boutique</div>
-                        <div class="timeline-org">Promod Mériadeck — Bordeaux (33)</div>
-                        <div class="timeline-body" id="t6-body">Conseils personnalisés, facing, encaissements, gestion des stocks et polyvalence en période de forte affluence.</div>
-                    </div>
-                </div>
+    </div>
+  </div>
+</section>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot pro"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">12/2024 - 01/2025</div>
-                        <div class="timeline-title" id="t7-title">Hôtesse de Caisse</div>
-                        <div class="timeline-org">Picard Mériadeck — Bordeaux (33)</div>
-                        <div class="timeline-body" id="t7-body">Encaissement, accueil et information client, gestion de la caisse, travail d'équipe et vigilance.</div>
-                    </div>
-                </div>
+<!-- CTF -->
+<section id="ctf">
+  <div class="wrap">
+    <div class="sec-label mono">03 — Capture The Flag</div>
+    <h2 class="title reveal" data-en="Learning by &lt;em&gt;breaking&lt;/em&gt; things.">Apprendre en <em>cassant</em> des choses.</h2>
 
-                <div class="timeline-item">
-                    <div class="timeline-dot pro"></div>
-                    <div class="timeline-content">
-                        <div class="timeline-date">07/2023 - 08/2023</div>
-                        <div class="timeline-title" id="t8-title">Serveuse</div>
-                        <div class="timeline-org">Beach Burger — Biscarrosse (40)</div>
-                        <div class="timeline-body" id="t8-body">Gestion de la clientèle en période de forte affluence estivale, travail en équipe sous pression et grande autonomie.</div>
-                    </div>
-                </div>
+    <div class="stats reveal">
+      <div class="stat"><b><span data-count="9">9</span><sup data-en="th">e</sup></b><span data-en="out of 30 teams · La Sthack">sur 30 équipes · La Sthack</span></div>
+      <div class="stat"><b><span data-count="150">150</span><sup>+</sup></b><span data-en="participants · La Sthack">participants · La Sthack</span></div>
+      <div class="stat"><b><span data-count="48">48</span><sup>h</sup></b><span data-en="non-stop forensics">de forensic non-stop</span></div>
+      <div class="stat"><b><span data-count="3">3</span></b><span data-en="smartphones dissected">smartphones disséqués</span></div>
+    </div>
 
-            </div>
+    <div class="rows">
+      <div class="row reveal">
+        <div class="when mono" data-en="May 2026">Mai 2026</div>
+        <div>
+          <h3>La Sthack 2026</h3>
+          <div class="where mono" data-en="Bordeaux City Hall">Mairie de Bordeaux</div>
+          <p data-en="Bordeaux's flagship CTF, with over 150 participants. I was invited to compete with the CEFCYS women's team (Cercle des Femmes de la Cybersécurité) — we finished 9th out of 30.">Le CTF phare de Bordeaux, plus de 150 participants. J'ai été invitée par l'équipe féminine du CEFCYS (Cercle des Femmes de la Cybersécurité) — 9e sur 30 équipes.</p>
         </div>
-    </main>
+        <span class="diff d-hard" data-en="Advanced">Avancé</span>
+      </div>
+      <div class="row reveal">
+        <div class="when mono">2025 / 26</div>
+        <div>
+          <h3 data-en="Forensic &amp; OSINT — judicial investigation">Forensic &amp; OSINT — investigation judiciaire</h3>
+          <div class="where mono" data-en="Bordeaux · 48h non-stop">Bordeaux · 48h non-stop</div>
+          <p data-en="Industrial espionage scenario around military drones, run by Ynov with a company specialised in the field. Analysed dumps from 3 target smartphones in Autopsy: evidence recovery, artifact analysis and reconstruction of the infection timeline.">Scénario d'espionnage industriel autour de drones militaires, organisé par Ynov avec une entreprise spécialisée. Analyse des dumps de 3 smartphones sous Autopsy : recherche de preuves, artefacts et reconstruction de la timeline d'infection.</p>
+        </div>
+        <span class="diff d-mid" data-en="Intermediate">Intermédiaire</span>
+      </div>
+      <div class="row reveal">
+        <div class="when mono" data-en="2025 → now">2025 → auj.</div>
+        <div>
+          <h3 data-en="CTF team — Ynov SSI lab">Équipe CTF — Labo SSI Ynov</h3>
+          <div class="where mono">Ynov Bordeaux</div>
+          <p data-en="Official member of the school's SSI lab team. Weekly training on Hack The Box, knowledge sharing on vulnerabilities and cross-year mentoring, plus CTFs all year round.">Membre officielle de l'équipe du labo SSI. Entraînements hebdomadaires sur Hack The Box, partage de connaissances sur les vulnérabilités, entraide entre promos et CTF toute l'année.</p>
+        </div>
+        <span class="diff d-reg" data-en="Weekly">Hebdo</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <footer>
-        <p>&copy; 2026 Bianca PONS. Tous droits réservés.</p>
-    </footer>
+<!-- CERTS -->
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-label mono">04 — Certifications</div>
+    <h2 class="title reveal" data-en="Next &lt;em&gt;milestones&lt;/em&gt;.">Prochaines <em>étapes</em>.</h2>
+    <div style="margin-top:3rem">
+      <div class="cert reveal">
+        <h3>HTB CJCA<small>Junior Cybersecurity Analyst</small></h3>
+        <div>
+          <p data-en="Hands-on path covering security fundamentals, operating systems, offensive and defensive tooling, log analysis, attack tactics and the methods used in pentesting and SOC work.">Parcours très pratique : fondamentaux de la sécurité, systèmes d'exploitation, outils offensifs et défensifs, analyse de logs, tactiques d'attaque et méthodologies pentest / SOC.</p>
+          <div class="steps"><span class="step on"><i></i><span data-en="Planned">Prévue</span></span><span class="step on"><i></i><span data-en="Preparing">En préparation</span></span><span class="step"><i></i><span data-en="Earned">Obtenue</span></span></div>
+        </div>
+      </div>
+      <div class="cert reveal">
+        <h3>HTB CDSA<small>Defensive Security Analyst</small></h3>
+        <div>
+          <p data-en="Next after CJCA, to go deeper into detection, investigation, event correlation and day-to-day SOC analysis.">La suite après la CJCA, pour aller plus loin en détection, investigation, corrélation d'événements et analyse SOC au quotidien.</p>
+          <div class="steps"><span class="step on"><i></i><span data-en="Planned">Prévue</span></span><span class="step"><i></i><span data-en="Preparing">En préparation</span></span><span class="step"><i></i><span data-en="Earned">Obtenue</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-       <script>
-                const translations = {
-            fr: {
-                langCode: "FR 🇫🇷",
-                btnAccueil: "Présentation",
-                btnEcole: "Projets École",
-                btnLabs: "Labs & Certifs",
-                btnCtf: "CTF",
-                btnParcours: "Parcours",
-                heroTitle: "Étudiante en B2 Cybersécurité & Réseaux",
-                heroDesc: "Je suis passionnée par la sécurité informatique et les infrastructures réseaux depuis mon plus jeune âge. Grâce à mes différentes expériences professionnelles et à mon cursus au sein de Bordeaux Ynov Campus, j'ai acquis une réelle polyvalence et une capacité à m'adapter rapidement aux environnements techniques. Membre active de l'équipe CTF, je développe mes compétences à travers des exercices pratiques et la résolution continue de challenges.",
-                titleHardSkills: "Hard Skills",
-                titleSoftSkills: "Soft Skills",
-                sk1: "Travail d'équipe",
-                sk2: "Aisance relationnelle",
-                sk3: "Polyvalence",
-                sk4: "Autonomie",
-                sk5: "Curiosité",
-                sk6: "Rigueur",
-                tagSearch: "Recherche de Stage 2027",
-                infoDriver: "Permis B",
-                infoLang: "Français (Maternelle) | Anglais (B2)",
-                contactHeading: "Me contacter",
-                ecoleTitle: "Projets Académiques",
-                ecoleSubtitle: "Livrables et applications développés au cours de mon cursus informatique.",
-                p1Title: "Send Security — Messagerie Sécurisée",
-                p1Desc: "Conception d'une application de messagerie sécurisée client-serveur opérant avec chiffrement des messages et authentification renforcée.",
-                p1List: "<li>Chiffrement des communications de bout en bout</li><li>Authentification sécurisée par clé USB</li><li>Gestion de la base de données utilisateurs</li>",
-                p2Title: "Forum Gaming & Matchmaking",
-                p2Desc: "Développement d'une plateforme communautaire Web pour connecter les joueurs selon leurs profils de jeux.",
-                p2List: "<li>Système de \"Match & Swipe\" entre profils</li><li>Connexion via Google SSO et API Steam</li><li>Intégration HTML/CSS/JavaScript</li>",
-                p3Title: "Projet RED — Jeu en Terminal",
-                p3Desc: "Programmation en équipe d'un jeu de rôle complet jouable directement dans le terminal de commande.",
-                p3List: "<li>Arbres de choix logiques et scénario dynamique</li><li>Gestion des combats au tour par tour</li><li>Développement structuré en langage Golang</li>",
-                labsTitle: "Labs & Certifications",
-                labsSubtitle: "Laboratoires pratiques, environnements de test et objectifs de certification en cybersécurité.",
-                labsSectionTitle: "Labs",
-                certsSectionTitle: "Certifications",
-                lblAwsTitle: "Sécurisation d'Infrastructures Cloud AWS",
-                lblAwsDesc: "Conception et durcissement d'une infrastructure AWS respectant le principe du moindre privilège : profils IAM limités, instance EC2 Ubuntu cloisonnée et traçabilité CloudTrail complète.",
-                lblLinuxTitle: "Durcissement Système Linux",
-                lblLinuxDesc: "Mise en place de mécanismes fondamentaux de défense OS sur serveur Ubuntu : gestion des privilèges (chmod/chown), cloisonnement SSH, pare-feu UFW et corrélation des journaux système auth.log.",
-                lblSiemTitle: "Déploiement SIEM & Mini-SOC Domestique",
-                lblSiemDesc: "Centralisation des événements de sécurité à l'aide de la stack Wazuh (SIEM open-source). Configuration d'agents de collecte, création de règles de détection et tableaux de bord d'analyse.",
-                cert1Title: "HTB CJCA — Junior Cybersecurity Analyst",
-                cert1Desc: "Parcours orienté pratique couvrant les fondamentaux de la cybersécurité, les systèmes d'exploitation, les outils offensifs et défensifs, l'analyse de logs, les tactiques d'attaque ainsi que les méthodologies utilisées en pentest et en SOC. Objectif visé pour l'été.",
-                cert2Title: "HTB CDSA — SOC Analyst",
-                cert2Desc: "Certification visée après la CJCA afin d'approfondir mes compétences en détection, investigation, corrélation d'événements et analyse opérationnelle en environnement SOC.",
-                ctfTitle: "Compétitions & Capture The Flag",
-                ctfSubtitle: "Résolutions d'épreuves, classements, méthodologie et esprit de compétition.",
-                ctf1Title: "CTF Forensic & OSINT — Investigation Judiciaire",
-                ctf1Diff: "Intermédiaire",
-                ctf1Loc: "Bordeaux (48h Non-Stop)",
-                ctf1Date: "Édition 2025/2026",
-                ctf1Desc: "Scénario d'espionnage industriel (drones militaires) organisé par Ynov en partenariat avec une entreprise dont c'est la spécialité. Analyse de dumps de 3 smartphones cibles via Autopsy. Recherche de preuves, analyse d'artefacts et reconstruction de la timeline d'infection.",
-                ctf2Title: "CTF La Sthack 2026",
-                ctf2Diff: "Avancé",
-                ctf2Loc: "Mairie de Bordeaux",
-                ctf2Date: "Mai 2026",
-                ctf2Rank: "9ème",
-                ctf2RankLbl: "Sur 30 équipes",
-                ctf2Desc: "Participation à la compétition phare de Bordeaux réunissant plus de 150 participants. J'ai été invitée par l'équipe féminine CEFCYS (Cercle des Femmes de la Cybersécurité).",
-                ctf3Title: "Membre de l'Équipe CTF (Labo SSI Ynov)",
-                ctf3Diff: "Régulier",
-                ctf3Loc: "Ynov Bordeaux",
-                ctf3Date: "2025 - Présent",
-                ctf3Desc: "Intégration officielle de l'équipe CTF du labo SSI de l'école. Entraînements hebdomadaires sur Hack The Box, partages de connaissances sur les vulnérabilités et entraide inter-promotions. Participation à des CTF tout au long de l'année.",
-                parcoursTitle: "Mon Parcours",
-                parcoursSubtitle: "Frise chronologique de mes formations académiques, de mon stage d'initiative et de mes expériences professionnelles.",
-                secEduTitle: "🎓 Formations Académiques",
-                secProTitle: "💼 Expériences Professionnelles & Stage",
-                t1Date: "09/2024 - En cours (Diplôme prévu 2028)",
-                t1Title: "Bachelor Cybersécurité & Réseaux",
-                t1Org: "Bordeaux Ynov Campus (33)",
-                t1Body: "Actuellement en B2 et membre active de l'équipe CTF. Compétences en administration réseau, sécurité des infrastructures, Linux, programmation et analyse système.",
-                t2Date: "2024 - 2025",
-                t2Title: "1ère Année de Licence de Droit",
-                t2Org: "Université de Bordeaux (33)",
-                t2Body: "Analyse de cas et rigueur juridique, développement de capacités d'analyse de textes réglementaires et de méthodologie stricte.",
-                t3Date: "2021 - 2024",
-                t3Title: "Baccalauréat Général",
-                t3Org: "Lycée (33)",
-                t3Body: "Spécialités Mathématiques et Physique-Chimie. Baccalauréat marquant le début d'un cursus orienté vers les sciences et la technique.",
-                t4Date: "Stage B1 (Initiative Personnelle)",
-                t4Title: "Stage Immersif – Réseaux D'entreprise & Infrastructure",
-                t4Body: "Stage non obligatoire réalisé par pure volonté d'apprentissage. Immersion sur le terrain : découverte pratique de l'architecture des réseaux d'entreprise, administration de bases Active Directory (AD) et appréhension du fonctionnement et du paramétrage des reverse proxies.",
-                t5Title: "Vendeuse en Pâtisserie",
-                t5Body: "Accueil et conseil client, mise en valeur des produits, prises de commande, maîtrise des règles d'hygiène alimentaire et gestion des encaissements.",
-                t6Title: "Vendeuse en Boutique",
-                t6Body: "Conseils personnalisés, facing, encaissements, gestion des stocks et polyvalence en période de forte affluence.",
-                t7Title: "Hôtesse de Caisse",
-                t7Body: "Encaissement, accueil et information client, gestion de la caisse, travail d'équipe et vigilance.",
-                t8Title: "Serveuse",
-                t8Body: "Gestion de la clientèle en période de forte affluence estivale, travail en équipe sous pression et grande autonomie.",
-                statusDone: "Terminé",
-                statusProg: "En cours",
-                statusExam: "En cours de passage",
-                statusPlanned: "En projet"
-            },
-            en: {
-                langCode: "EN 🇬🇧",
-                btnAccueil: "Overview",
-                btnEcole: "Academic Projects",
-                btnLabs: "Labs & Certs",
-                btnCtf: "CTF Challenges",
-                btnParcours: "Background",
-                heroTitle: "B2 Cybersecurity & Networks Student",
-                heroDesc: "I have been passionate about IT security and network infrastructures from an early age. Through my professional experiences and my studies at Bordeaux Ynov Campus, I have developed versatility and the ability to adapt quickly to technical environments. As an active member of the CTF team, I improve my skills through hands-on exercises and continuous challenge solving.",
-                titleHardSkills: "Hard Skills",
-                titleSoftSkills: "Soft Skills",
-                sk1: "Teamwork",
-                sk2: "Interpersonal skills",
-                sk3: "Versatility",
-                sk4: "Autonomy",
-                sk5: "Curiosity",
-                sk6: "Rigor",
-                tagSearch: "Internship Search 2027",
-                infoDriver: "Driver's License (Category B)",
-                infoLang: "French (Native) | English (B2)",
-                contactHeading: "Contact me",
-                ecoleTitle: "Academic Projects",
-                ecoleSubtitle: "Deliverables and applications developed during my IT curriculum.",
-                p1Title: "Send Security — Secure Messaging App",
-                p1Desc: "Design of a secure client-server messaging application with message encryption and strengthened authentication.",
-                p1List: "<li>End-to-end message encryption</li><li>Secure authentication via USB key</li><li>User database management</li>",
-                p2Title: "Gaming Forum & Matchmaking",
-                p2Desc: "Development of a web community platform to connect players according to their gaming profiles.",
-                p2List: "<li>\"Match & Swipe\" profile system</li><li>Login via Google SSO and Steam API</li><li>HTML/CSS/JavaScript integration</li>",
-                p3Title: "Project RED — Terminal RPG",
-                p3Desc: "Team-developed role-playing game playable directly from the command terminal.",
-                p3List: "<li>Logical decision trees and dynamic scenarios</li><li>Turn-based combat system</li><li>Structured development in Golang</li>",
-                labsTitle: "Labs & Certifications",
-                labsSubtitle: "Hands-on labs, testing environments, and cybersecurity certification goals.",
-                labsSectionTitle: "Labs",
-                certsSectionTitle: "Certifications",
-                lblAwsTitle: "Securing AWS Cloud Infrastructures",
-                lblAwsDesc: "Design and hardening of an AWS infrastructure following the principle of least privilege: limited IAM profiles, isolated Ubuntu EC2 instance, and full CloudTrail traceability.",
-                lblLinuxTitle: "Linux System Hardening",
-                lblLinuxDesc: "Implementation of core OS defense mechanisms on Ubuntu servers: privilege management (chmod/chown), SSH hardening, UFW firewall, and auth.log system log correlation.",
-                lblSiemTitle: "SIEM Deployment & Home Mini-SOC",
-                lblSiemDesc: "Centralization of security events using the Wazuh stack (open-source SIEM). Collection agent configuration, creation of detection rules, and analysis dashboards.",
-                cert1Title: "HTB CJCA — Junior Cybersecurity Analyst",
-                cert1Desc: "Hands-on path covering essential cybersecurity concepts, operating systems, offensive and defensive tools, attack tactics, log analysis, and the methodologies used in penetration testing and SOC environments. Targeted for completion during the summer.",
-                cert2Title: "HTB CDSA — SOC Analyst",
-                cert2Desc: "Planned as the next certification after CJCA to deepen my skills in detection, investigation, event correlation, and operational analysis within a SOC environment.",
-                ctfTitle: "Competitions & Capture The Flag",
-                ctfSubtitle: "Challenge solving, rankings, methodology, and competitive spirit.",
-                ctf1Title: "Forensic & OSINT CTF — Judicial Investigation",
-                ctf1Diff: "Intermediate",
-                ctf1Loc: "Bordeaux (48h Non-Stop)",
-                ctf1Date: "2025/2026 Edition",
-                ctf1Desc: "Industrial espionage scenario involving military drones, organized by Ynov in partnership with a specialized company. Analysis of dumps from 3 target smartphones using Autopsy. Evidence recovery, artifact analysis, and infection timeline reconstruction.",
-                ctf2Title: "CTF La Sthack 2026",
-                ctf2Diff: "Advanced",
-                ctf2Loc: "Bordeaux City Hall",
-                ctf2Date: "May 2026",
-                ctf2Rank: "9th",
-                ctf2RankLbl: "Out of 30 teams",
-                ctf2Desc: "Participation in Bordeaux's flagship competition gathering more than 150 participants. I was invited by the CEFCYS Women's Team (Women in Cybersecurity Circle).",
-                ctf3Title: "Member of the CTF Team (Ynov SSI Lab)",
-                ctf3Diff: "Regular",
-                ctf3Loc: "Ynov Bordeaux",
-                ctf3Date: "2025 - Present",
-                ctf3Desc: "Official member of the school's SSI Lab CTF team. Weekly training on Hack The Box, knowledge sharing about vulnerabilities, and cross-year collaboration. Active participation in CTF events throughout the year.",
-                parcoursTitle: "My Background",
-                parcoursSubtitle: "Timeline of my education, personal initiative internship, and professional experiences.",
-                secEduTitle: "🎓 Academic Background",
-                secProTitle: "💼 Professional Experiences & Internship",
-                t1Date: "09/2024 - Ongoing (Degree expected 2028)",
-                t1Title: "Bachelor in Cybersecurity & Networks",
-                t1Org: "Bordeaux Ynov Campus (33)",
-                t1Body: "Currently in B2 and an active member of the CTF team. Skills in network administration, infrastructure security, Linux, programming, and system analysis.",
-                t2Date: "2024 - 2025",
-                t2Title: "1st Year Law Degree",
-                t2Org: "University of Bordeaux (33)",
-                t2Body: "Case analysis and legal rigor, with the development of analytical skills for regulatory texts and strict methodology.",
-                t3Date: "2021 - 2024",
-                t3Title: "General Baccalaureate",
-                t3Org: "High School (33)",
-                t3Body: "Specialties: Mathematics and Physics-Chemistry. A diploma that marked the beginning of a path oriented toward science and technology.",
-                t4Date: "B1 Internship (Personal Initiative)",
-                t4Title: "Immersive Internship – Corporate Networks & Infrastructure",
-                t4Body: "A non-mandatory internship driven by personal initiative. Field immersion with practical discovery of corporate network architecture, Active Directory (AD) administration, and reverse proxy operation and configuration.",
-                t5Title: "Pastry Shop Sales Assistant",
-                t5Body: "Customer service, product presentation, order taking, food safety compliance, and cash handling.",
-                t6Title: "Retail Sales Associate",
-                t6Body: "Personalized customer advice, shelf presentation, cash handling, stock management, and versatility during high-traffic periods.",
-                t7Title: "Cashier",
-                t7Body: "Checkout operations, customer welcome and assistance, cash register management, teamwork, and attentiveness.",
-                t8Title: "Waitress",
-                t8Body: "Customer service during summer peak season, teamwork under pressure, and strong autonomy.",
-                statusDone: "Completed",
-                statusProg: "In progress",
-                statusExam: "Currently preparing",
-                statusPlanned: "Planned"
-            }
-        };
-        let currentLang = 'fr';
-    
-        function openTab(evt, tabName) {
-            const tabContents = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < tabContents.length; i++) {
-                tabContents[i].classList.remove("active");
-            }
-    
-            const tabBtns = document.getElementsByClassName("tab-btn");
-            for (let i = 0; i < tabBtns.length; i++) {
-                tabBtns[i].classList.remove("active");
-            }
-    
-            document.getElementById(tabName).classList.add("active");
-            evt.currentTarget.classList.add("active");
-            
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-    
-                function toggleLanguage() {
-            currentLang = currentLang === "fr" ? "en" : "fr";
-            const langData = translations[currentLang];
-        
-            const switcher = document.getElementById("lang-switcher");
-            if (switcher) switcher.innerText = langData.langCode;
-        
-            const setText = (id, text) => {
-                const el = document.getElementById(id);
-                if (el && text !== undefined) el.innerText = text;
-            };
-        
-            const setHTML = (id, html) => {
-                const el = document.getElementById(id);
-                if (el && html !== undefined) el.innerHTML = html;
-            };
-        
-            setText("btn-accueil", langData.btnAccueil);
-            setText("btn-ecole", langData.btnEcole);
-            setText("btn-labs", langData.btnLabs);
-            setText("btn-ctf", langData.btnCtf);
-            setText("btn-parcours", langData.btnParcours);
-        
-            setText("hero-title", langData.heroTitle);
-            setText("hero-desc", langData.heroDesc);
-            setText("title-hard-skills", langData.titleHardSkills);
-            setText("title-soft-skills", langData.titleSoftSkills);
-            setText("sk-1", langData.sk1);
-            setText("sk-2", langData.sk2);
-            setText("sk-3", langData.sk3);
-            setText("sk-4", langData.sk4);
-            setText("sk-5", langData.sk5);
-            setText("sk-6", langData.sk6);
-            setText("tag-search", langData.tagSearch);
-            setText("info-driver", langData.infoDriver);
-            setText("info-lang", langData.infoLang);
-            setText("contact-heading", langData.contactHeading);
-        
-            setText("ecole-title", langData.ecoleTitle);
-            setText("ecole-subtitle", langData.ecoleSubtitle);
-            setText("p1-title", langData.p1Title);
-            setText("p1-desc", langData.p1Desc);
-            setHTML("p1-list", langData.p1List);
-            setText("p2-title", langData.p2Title);
-            setText("p2-desc", langData.p2Desc);
-            setHTML("p2-list", langData.p2List);
-            setText("p3-title", langData.p3Title);
-            setText("p3-desc", langData.p3Desc);
-            setHTML("p3-list", langData.p3List);
-        
-            setText("labs-title", langData.labsTitle);
-            setText("labs-subtitle", langData.labsSubtitle);
-            setText("labs-section-title", langData.labsSectionTitle);
-            setText("certs-section-title", langData.certsSectionTitle);
-            setText("lbl-aws-title", langData.lblAwsTitle);
-            setText("lbl-aws-desc", langData.lblAwsDesc);
-            setText("lbl-linux-title", langData.lblLinuxTitle);
-            setText("lbl-linux-desc", langData.lblLinuxDesc);
-            setText("lbl-siem-title", langData.lblSiemTitle);
-            setText("lbl-siem-desc", langData.lblSiemDesc);
-            setText("cert1-title", langData.cert1Title);
-            setText("cert1-status", langData.statusExam);
-            setText("cert1-desc", langData.cert1Desc);
-            setText("cert2-title", langData.cert2Title);
-            setText("cert2-status", langData.statusPlanned);
-            setText("cert2-desc", langData.cert2Desc);
-        
-            setText("ctf-title", langData.ctfTitle);
-            setText("ctf-subtitle", langData.ctfSubtitle);
-            setText("ctf1-title", langData.ctf1Title);
-            setText("ctf1-diff", langData.ctf1Diff);
-            setText("ctf1-loc", langData.ctf1Loc);
-            setText("ctf1-date", langData.ctf1Date);
-            setText("ctf1-desc", langData.ctf1Desc);
-            setText("ctf2-title", langData.ctf2Title);
-            setText("ctf2-diff", langData.ctf2Diff);
-            setText("ctf2-loc", langData.ctf2Loc);
-            setText("ctf2-date", langData.ctf2Date);
-            setText("ctf2-rank", langData.ctf2Rank);
-            setText("ctf2-rank-lbl", langData.ctf2RankLbl);
-            setText("ctf2-desc", langData.ctf2Desc);
-            setText("ctf3-title", langData.ctf3Title);
-            setText("ctf3-diff", langData.ctf3Diff);
-            setText("ctf3-loc", langData.ctf3Loc);
-            setText("ctf3-date", langData.ctf3Date);
-            setText("ctf3-desc", langData.ctf3Desc);
-        
-            setText("parcours-title", langData.parcoursTitle);
-            setText("parcours-subtitle", langData.parcoursSubtitle);
-            setText("sec-edu-title", langData.secEduTitle);
-            setText("sec-pro-title", langData.secProTitle);
-            setText("t1-date", langData.t1Date);
-            setText("t1-title", langData.t1Title);
-            setText("t1-body", langData.t1Body);
-            setText("t2-title", langData.t2Title);
-            setText("t2-body", langData.t2Body);
-            setText("t3-title", langData.t3Title);
-            setText("t3-body", langData.t3Body);
-            setText("t4-date", langData.t4Date);
-            setText("t4-title", langData.t4Title);
-            setText("t4-body", langData.t4Body);
-            setText("t5-title", langData.t5Title);
-            setText("t5-body", langData.t5Body);
-            setText("t6-title", langData.t6Title);
-            setText("t6-body", langData.t6Body);
-            setText("t7-title", langData.t7Title);
-            setText("t7-body", langData.t7Body);
-            setText("t8-title", langData.t8Title);
-            setText("t8-body", langData.t8Body);
-        }
-    </script>
+<!-- PATH -->
+<section id="path">
+  <div class="wrap">
+    <div class="sec-label mono">05 — <span data-en="Background">Parcours</span></div>
+    <h2 class="title reveal" data-en="How I &lt;em&gt;got here&lt;/em&gt;.">Comment j'en suis <em>arrivée là</em>.</h2>
+
+    <div class="tl">
+      <div class="tl-fill"></div>
+
+      <div class="tl-group mono" data-en="Education">Formation</div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono">09/2025 → 2028</div>
+        <div>
+          <h3 data-en="Bachelor in Cybersecurity &amp; Networks">Bachelor Cybersécurité &amp; Réseaux</h3>
+          <div class="tl-org">Bordeaux Ynov Campus (33)</div>
+          <p data-en="Currently in second year. Network administration, infrastructure security, Linux, programming and system analysis.">Actuellement en B2. Administration réseau, sécurité des infrastructures, Linux, programmation et analyse système.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono">2024 – 2025</div>
+        <div>
+          <h3 data-en="First year of Law">Licence de Droit — L1</h3>
+          <div class="tl-org" data-en="University of Bordeaux (33)">Université de Bordeaux (33)</div>
+          <p data-en="Case analysis and legal rigour: reading regulatory texts closely and working with a strict method.">Analyse de cas et rigueur juridique : lecture précise de textes réglementaires et méthodologie stricte.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono">2024</div>
+        <div>
+          <h3 data-en="French Baccalaureate">Baccalauréat général</h3>
+          <div class="tl-org">Lycée Jean Dautet — La Rochelle (17)</div>
+          <p data-en="Majors: Mathematics and Physics-Chemistry.">Spécialités Mathématiques et Physique-Chimie.</p>
+        </div>
+      </div>
+
+      <div class="tl-group mono" data-en="Experience">Expériences</div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono" data-en="B1 · own initiative">B1 · initiative perso</div>
+        <div>
+          <h3 data-en="Internship — corporate networks &amp; infrastructure">Stage — réseaux d'entreprise &amp; infrastructure</h3>
+          <div class="tl-org">DEKRA</div>
+          <p data-en="Non-mandatory internship I sought out to learn on the ground: corporate network architecture, Active Directory administration, and how reverse proxies work and are configured.">Stage non obligatoire, fait par envie d'apprendre sur le terrain : architecture des réseaux d'entreprise, administration Active Directory, fonctionnement et paramétrage des reverse proxies.</p>
+          <div class="tags"><span class="tag">Active Directory</span><span class="tag">Reverse Proxy</span><span class="tag" data-en="Networks">Réseaux</span></div>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono" data-en="Summers 2024 &amp; 2025">Étés 2024 &amp; 2025</div>
+        <div>
+          <h3 data-en="Pastry shop sales assistant">Vendeuse en pâtisserie</h3>
+          <div class="tl-org">Pâtisserie Payerat — Biscarrosse (40)</div>
+          <p data-en="Customer advice, product display, orders, food hygiene rules and cash handling.">Conseil client, mise en valeur des produits, prise de commandes, règles d'hygiène et encaissements.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono">12/2024 – 03/2025</div>
+        <div>
+          <h3 data-en="Retail sales associate">Vendeuse en boutique</h3>
+          <div class="tl-org">Promod Mériadeck — Bordeaux (33)</div>
+          <p data-en="Personalised advice, merchandising, checkout, stock management and versatility at peak times.">Conseil personnalisé, facing, encaissements, gestion des stocks et polyvalence en période de rush.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono">12/2024 – 01/2025</div>
+        <div>
+          <h3 data-en="Cashier">Hôtesse de caisse</h3>
+          <div class="tl-org">Picard Mériadeck — Bordeaux (33)</div>
+          <p data-en="Checkout, customer welcome and information, till management, teamwork and attentiveness.">Encaissement, accueil et information client, gestion de caisse, travail d'équipe et vigilance.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-date mono">07 – 08/2023</div>
+        <div>
+          <h3 data-en="Waitress">Serveuse</h3>
+          <div class="tl-org">Beach Burger — Biscarrosse (40)</div>
+          <p data-en="Summer peak season: teamwork under pressure and a lot of autonomy.">Rush estival : travail d'équipe sous pression et grande autonomie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="sec-label mono">06 — Contact</div>
+    <h2 class="title reveal" data-en="An internship in 2027? &lt;em&gt;Let's talk.&lt;/em&gt;">Un stage en 2027 ? <em>Parlons-en.</em></h2>
+    <a class="big-mail reveal" href="mailto:Bianca.Pons.Pro@gmail.com">Bianca.Pons.Pro@gmail.com</a>
+    <div class="links mono reveal">
+      <a href="https://www.linkedin.com/in/bianca-pons-888a20383/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/BiancaPONS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://profile.hackthebox.com/profile/019f41be-5718-70d6-8b74-34639415c36a" target="_blank" rel="noopener noreferrer">Hack The Box ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">
+  <span>© 2026 Bianca Pons</span>
+  <span data-en="HTML / CSS / JS — no framework">HTML / CSS / JS — sans framework</span>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let lang = 'fr';
+
+  /* ---------- terminal ---------- */
+  const TERM = {
+    fr: [[1,'whoami'],[0,'bianca pons · étudiante B2 cybersécurité & réseaux'],[1,'cat focus.txt'],[0,"blue team · SOC · réseaux d'entreprise"],[1,'ls ~/ctf'],[0,'la-sthack-2026/  forensic-osint/  labo-ssi/']],
+    en: [[1,'whoami'],[0,'bianca pons · 2nd-year cybersecurity & networks student'],[1,'cat focus.txt'],[0,'blue team · SOC · corporate networks'],[1,'ls ~/ctf'],[0,'la-sthack-2026/  forensic-osint/  ssi-lab/']]
+  };
+  const out = $('#term-out');
+  let termTimer;
+  const cmd = t => '<span class="p">$</span> <span class="c">' + esc(t) + '</span>';
+  function typeTerm() {
+    clearTimeout(termTimer);
+    const lines = TERM[lang];
+    if (reduce) { out.innerHTML = lines.map(([c, t]) => c ? cmd(t) : esc(t)).join('\n') + '\n' + cmd('') + '<span class="caret"></span>'; return; }
+    let li = 0, ci = 0, html = '';
+    const step = () => {
+      if (li >= lines.length) { out.innerHTML = html + cmd('') + '<span class="caret"></span>'; return; }
+      const [isCmd, txt] = lines[li];
+      if (isCmd) {
+        ci++;
+        out.innerHTML = html + cmd(txt.slice(0, ci)) + '<span class="caret"></span>';
+        if (ci < txt.length) { termTimer = setTimeout(step, 50 + Math.random() * 70); return; }
+        html += cmd(txt) + '\n'; li++; ci = 0; termTimer = setTimeout(step, 280);
+      } else {
+        html += esc(txt) + '\n'; li++;
+        out.innerHTML = html + '<span class="caret"></span>';
+        termTimer = setTimeout(step, 500);
+      }
+    };
+    out.innerHTML = '<span class="caret"></span>';
+    termTimer = setTimeout(step, 1100);
+  }
+
+  /* ---------- scroll-scrubbed text ---------- */
+  let scrubEls = [];
+  function buildScrub() {
+    scrubEls = $$('.scrub').map(el => {
+      const words = el.textContent.trim().split(/\s+/);
+      el.innerHTML = words.map(w => '<span class="w">' + esc(w) + '</span>').join(' ');
+      return { el, ws: $$('.w', el) };
+    });
+  }
+
+  /* ---------- language ---------- */
+  const langBtn = $('#lang');
+  function applyLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    $$('[data-en]').forEach(el => {
+      if (el.dataset.fr === undefined) el.dataset.fr = el.innerHTML;
+      el.innerHTML = l === 'en' ? el.dataset.en : el.dataset.fr;
+    });
+    $$('[data-l]', langBtn).forEach(s => s.classList.toggle('on', s.dataset.l === l));
+    buildScrub(); typeTerm(); sizeHS(); onScroll();
+    try { localStorage.setItem('bp-lang', l); } catch (e) {}
+  }
+  langBtn.addEventListener('click', () => applyLang(lang === 'fr' ? 'en' : 'fr'));
+
+  /* ---------- horizontal section ---------- */
+  const hs = $('.hs'), track = $('.hs-track'), hsIdx = $('#hs-idx'), cards = $$('.card', track);
+  let hsDist = 0;
+  function sizeHS() {
+    if (innerWidth < 900) { hs.style.height = ''; track.style.transform = ''; hsDist = 0; return; }
+    hsDist = Math.max(0, track.offsetWidth - innerWidth);
+    hs.style.height = (hsDist + innerHeight) + 'px';
+  }
+
+  /* ---------- scroll handler ---------- */
+  const bar = $('.progress'), tl = $('.tl'), tlFill = $('.tl-fill');
+  function onScroll() {
+    const vh = innerHeight;
+    const max = document.documentElement.scrollHeight - vh;
+    bar.style.transform = 'scaleX(' + (max > 0 ? scrollY / max : 0) + ')';
+
+    if (hsDist) {
+      const r = hs.getBoundingClientRect();
+      const p = clamp(-r.top / (r.height - vh));
+      track.style.transform = 'translate3d(' + (-p * hsDist) + 'px,0,0)';
+      hsIdx.textContent = String(1 + Math.round(p * (cards.length - 1))).padStart(2, '0');
+    }
+
+    scrubEls.forEach(({ el, ws }) => {
+      const r = el.getBoundingClientRect();
+      const p = reduce ? 1 : clamp((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+      const n = Math.round(p * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('on', i < n));
+    });
+
+    const tr = tl.getBoundingClientRect();
+    tlFill.style.transform = 'scaleY(' + clamp((vh * 0.6 - tr.top) / tr.height) + ')';
+  }
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { onScroll(); ticking = false; });
+  }, { passive: true });
+
+  /* ---------- reveal on enter ---------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  $$('.reveal').forEach(el => io.observe(el));
+
+  /* ---------- counters ---------- */
+  const counters = $$('[data-count]');
+  if (!reduce) counters.forEach(c => c.textContent = '0');
+  const co = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    co.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count;
+    if (reduce) { el.textContent = to; return; }
+    const t0 = performance.now(), d = 1500;
+    const f = t => {
+      const k = clamp((t - t0) / d);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  }), { threshold: 0.6 });
+  counters.forEach(c => co.observe(c));
+
+  /* ---------- active nav link ---------- */
+  const links = $$('.nav-links a');
+  const so = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('section[id]').forEach(s => so.observe(s));
+
+  /* ---------- hero dot grid + marquee loop ---------- */
+  const cv = $('#grid'), ctx = cv.getContext('2d'), hero = $('.hero');
+  let W = 0, H = 0, tx = -999, ty = -999, mx = -999, my = -999, dirty = true, heroOn = true;
+  function sizeCanvas() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = cv.offsetWidth; H = cv.offsetHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dirty = true;
+  }
+  hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; });
+  hero.addEventListener('pointerleave', () => { tx = ty = -999; });
+  new IntersectionObserver(([e]) => heroOn = e.isIntersecting).observe(hero);
+
+  function drawGrid() {
+    if (mx < -500 || tx < -500) { if (mx !== tx) { mx = tx; my = ty; dirty = true; } }
+    else if (Math.abs(tx - mx) > .4 || Math.abs(ty - my) > .4) { mx += (tx - mx) * .15; my += (ty - my) * .15; dirty = true; }
+    if (!dirty) return;
+    dirty = false;
+    ctx.clearRect(0, 0, W, H);
+    const g = 26;
+    for (let x = g / 2; x < W; x += g) for (let y = g / 2; y < H; y += g) {
+      const k = clamp(1 - Math.hypot(x - mx, y - my) / 190);
+      ctx.fillStyle = k > 0 ? 'rgba(200,255,62,' + (.1 + k * .8) + ')' : 'rgba(239,235,227,.09)';
+      const s = 1.2 + k * 1.8;
+      ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+  }
+
+  const mq = $('.marquee-track');
+  let mqx = 0, lastY = scrollY, vel = 0;
+  function loop() {
+    const dy = scrollY - lastY; lastY = scrollY;
+    vel += (dy - vel) * .1;
+    if (!reduce) {
+      mqx -= .6 + Math.abs(vel) * .3;
+      const half = mq.scrollWidth / 2;
+      if (half && -mqx >= half) mqx += half;
+      mq.style.transform = 'translate3d(' + mqx + 'px,0,0) skewX(' + clamp(-vel * .4, -10, 10) + 'deg)';
+    }
+    if (heroOn) drawGrid();
+    requestAnimationFrame(loop);
+  }
+
+  /* ---------- init ---------- */
+  function relayout() { sizeHS(); sizeCanvas(); onScroll(); }
+  addEventListener('resize', relayout);
+  buildScrub();
+  relayout();
+  let saved = 'fr';
+  try { saved = localStorage.getItem('bp-lang') || 'fr'; } catch (e) {}
+  if (saved === 'en') applyLang('en'); else typeTerm();
+  if (document.fonts) document.fonts.ready.then(relayout);
+  addEventListener('load', relayout);
+  requestAnimationFrame(loop);
+})();
+</script>
 </body>
 </html>
